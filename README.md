@@ -54,7 +54,7 @@ Phase 1 (Data and Business Analytics · Full Proposal) implements one critical f
 - **Cost Benchmark:** [`prototype/cost-benchmark.md`](prototype/cost-benchmark.md) *(measured spike + smoke costs, Segovia RTX 5070 power/hardware math, Railway vs. AWS `eu-south-2` 100/1,000/2,000-student scaling, 6 cost levers)*
 - **Pricing & Metrics:** [`evidence-log/pricing-and-metrics.md`](evidence-log/pricing-and-metrics.md) *(delivery price floor, institutional B2B hypothesis, PMF evidence, 1 main metric + 3 guardrails)*
 - **Offline Backup & Advisor Mock-Up:** [`prototype/backup-demo.html`](prototype/backup-demo.html) · [`prototype/advisor-view-mockup.html`](prototype/advisor-view-mockup.html) · [`prototype/tfgpt/scripts/demo_reset.py`](prototype/tfgpt/scripts/demo_reset.py)
-- **User Testing & Iteration:** `evidence-log/user-feedback.md` *(pending two prototype testing rounds + retest)*
+- **User Testing & Iteration:** [`evidence-log/user-feedback.md`](evidence-log/user-feedback.md) *(round 1: Wizard-of-Oz pilot; round 2: "coexist" test on the live build, 2026-11-30, passed at 6 of 10; retest pending)*
 
 ### 4. Security, Safety & AI Traceability
 - **Security Policy & Recorded Audit:** [`SECURITY.md`](SECURITY.md) · [`evidence-log/security-audit.md`](evidence-log/security-audit.md) *(recorded `gitleaks` full-history scan, `aaa529f` historical remediation, network/permission boundaries, injection guards)*
