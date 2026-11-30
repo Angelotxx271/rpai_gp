@@ -1,6 +1,6 @@
 # Requirements: Ask the documents
 
-Feature 3 of Phase 1 in `../roadmap.md`. Branch `dev/angel-phase-1-build`. Version 0.1, 2026-11-25. Status: draft, team review pending. Drafted by an AI coding agent from the constitution; AI-proposed lines wait for the team
+Feature 3 of Phase 1 in `../roadmap.md`. Merged via PR #37. Version 0.1, 2026-11-25. Status: built, team lock-in pending. Drafted by an AI coding agent from the constitution; AI-proposed lines wait for the team
 
 ## Why this feature
 Students ask about their stage between checks; the Wizard-of-Oz pilot answered only from the guidelines, otherwise "that one is for your supervisor" (prototype-v0.pdf page 4) [Team decision: tech-stack.md]. Together with the continuous thread it is the "memory" half of the value the spike points to [Evidence-supported: spikes.md, falsifier 4 flags half, judge first pass]

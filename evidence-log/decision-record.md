@@ -1,6 +1,6 @@
 # Decision record
 
-**Status:** Team decision for Group Project I, recorded on 2026-10-12. Sources: experiment-card.md (decision rule and results), market-research.md section 7 (so-what), ERRC.md (falsifiable hypothesis and validation points)
+**Status:** Team decision for Group Project I (2026-10-12), updated with the 2026-11-24 pivot to *coexist*; Group Presentation II decision (iterate / pivot / stop / invest) pending real-user tests and human spike scoring. Sources: experiment-card.md (decision rule and results), market-research.md section 7 (so-what), ERRC.md (falsifiable hypothesis and validation points)
 
 ## Decision
 
@@ -41,7 +41,7 @@ Two team members checked their own TFG proposals two ways, judged by their own a
 | Threshold | The stand-in misses at most 40% of what advisors flag, pooled over at least 15 advisor points (spikes.md rules), and advisors' corrections after using it are mostly minor |
 | Stop condition | The stand-in misses more than 40% of what advisors flag (falsifier 3): narrow the check, per the table below |
 | First run | The advisor comparison, protocol v2 in spikes.md: one team member's proposal across three rounds of written supervisor comments, accepted on 2026-11-24 before any run |
-| By | Friday 27 November 2026, set by the owner on 2026-11-24. The first proposed date, Friday 23 October 2026, passed with no result recorded |
+| By | Friday 27 November 2026 (set by the owner on 2026-11-24; target passed with judge first pass recorded and human blind counts still pending). The first proposed date, Friday 23 October 2026, passed with no result recorded |
 
 **2. Test the advisor-facing side, which has not been tested yet**
 
@@ -53,7 +53,7 @@ Two team members checked their own TFG proposals two ways, judged by their own a
 | Status | Mock-up ready (`prototype/advisor-view-mockup.html`, 2026-11-26); advisor interviews pending |
 | Threshold | Proposed: at least 2 of 3 advisors say they would use it |
 | Stop condition | Proposed: no advisor would use it, or they object to students' work being visible to them |
-| By | Friday 27 November 2026, set by Angelotxx271 on 2026-11-24 for all of the team's next tests |
+| By | Friday 27 November 2026 (set by Angelotxx271 on 2026-11-24; target passed with mock-up ready and advisor interviews still pending) |
 
 **Still open:** the head-to-head against a student who pastes everything into a general AI (ERRC.md falsifier 4). In the field comparison the usual route had only part of the documents and no instructions, so falsifier 4 is untested; the protocol for it is in spikes.md
 

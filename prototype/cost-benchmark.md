@@ -1,7 +1,7 @@
 # Cost Benchmark
 
-**Version:** 1.0, 2026-11-26 *(expanded from v0.1 drafted in PR #38 `dev/angel-cost-benchmark`)*  
-**Status:** Measured for the advisor spike (173 runs) and Phase 1 smoke run; full Phase 1 `tfgpt_eval` run and human-scored quality headline pending (due 2026-11-27).  
+**Version:** 1.1, 2026-11-30 *(expanded from v0.1 drafted in PR #38)*  
+**Status:** Measured for the advisor spike (173 runs) and Phase 1 smoke run; full Phase 1 `tfgpt_eval` run and human-scored quality headline still pending (original 2026-11-27 target passed).  
 **Purpose:** Evidence record for Sessions 26–27 and `downloads/final-project-guide.md` (§§1, 3, 5) separating **development cost**, **AI running cost**, and **operations/hosting = full delivery cost per successful task**, including a production **AWS Spain (`eu-south-2`)** scaling plan for 100 / 1,000 / 2,000 students.
 
 ---
@@ -27,9 +27,9 @@
 
 | Cost category | What it includes | Measured / Estimated figure | Used in delivery price floor? |
 |---|---|---|---|
-| **1. Development (building) cost** | One-time spike runs (173 arm runs = **\$34.09**), blind judge first pass (**\$10.76** for 137 scored / **\$13.13** incl. reruns per `spikes.md`), Phase 1 smoke run (**\$0.06**), plus coding-agent tooling & team time | **~\$47.30** in direct LLM API spend (measured) + student tooling/time | **No** (tracked separately; never mixed into unit price floor) |
+| **1. Development (building) cost** | One-time spike runs (173 arm runs = **\$34.09**), blind judge first pass (**\$13.13** across all 173 scored runs — 137 cloud + 36 local Qwen — per `spikes.md`), Phase 1 smoke run (**\$0.06**), plus coding-agent tooling & team time | **~\$47.28** in direct LLM API spend (measured) + student tooling/time | **No** (tracked separately; never mixed into unit price floor) |
 | **2. AI running cost** | Model API calls per completed user task, including retries/fallbacks, cache writes/reads, stage questions, and automatic Haiku thread compaction | **\$0.075 – \$0.543 / C2 check** (measured on spike prompts); **\$0.061** on synthetic case `c01` | **Yes** |
-| **3. Operations & hosting cost** | Cloud hosting (Railway Hobby today; AWS `eu-south-2` at scale), database backups, monitoring, and annual human guideline-pack updates | **\$15–\$20/mo** (Railway Hobby pilot) or **\$210/mo** (AWS `eu-south-2` Multi-AZ for 1,000 students) + ~\$120/mo amortized academic/ops maintenance | **Yes** (`Full Delivery = Running + Operations`) |
+| **3. Operations & hosting cost** | Cloud hosting (Railway Hobby today; AWS `eu-south-2` at scale), database backups, monitoring, and annual human guideline-pack updates | **\$15–\$20/mo** (Railway Hobby pilot) or **~\$212/mo** (AWS `eu-south-2` Multi-AZ for 1,000 students) + ~\$108/mo (~\$1,300/yr) amortized academic/ops maintenance | **Yes** (`Full Delivery = Running + Operations`) |
 
 ---
 
@@ -82,7 +82,7 @@ All figures below are **measured** from `runs-public.csv` (two turns combined pe
 
 ## 5. Cost per Successful Task vs. Quality (Provisional — Judge First Pass)
 
-*Headline quality counts await blind human scoring by `adriFCM` and `kristgiuff05` (due 2026-11-27). Do not lock the default engine until human counts land.*
+*Headline quality counts await blind human scoring by `adriFCM` and `kristgiuff05` (2026-11-27 target passed; still pending). Do not lock the default engine until human counts land.*
 
 | Engine (C2 stand-in) | Mean AI \$/attempt | With 1.25× retry/fallback margin | Pooled caught (first pass) | Miss rate | Wrong flags/review | Status |
 |---|---:|---:|---:|---:|---:|---|
@@ -153,7 +153,7 @@ Matching TFGPT's exact 3-service + PostgreSQL architecture on **AWS `eu-south-2`
 | **1. Rules first** | Quote matching, section verification, flag-ledger state (`open`/`solved`/`dismissed`), caps, and CSV/JSON scoring are deterministic Python code, never LLM calls | Eliminates extra judge/verifier LLM calls on every student check |
 | **2. Right model per job** | **Claude Haiku 5.5** (\$0.10/\$0.50 per 1M) runs automatic thread compaction (`COMPACT_ENGINE=haiku`), while stronger models handle checking and stage answers | ~40× cheaper compaction (~\$0.00035/fold vs. ~\$0.015 on Opus) |
 | **3. Cache what repeats** | Document pack (~51k tokens on Claude) is marked for Anthropic prompt caching (`cache: true` in `harness`) so turn 2, re-checks, and consecutive questions hit cache at 90%–95% discount (\$0.10/1M vs. \$2.00/1M on Sonnet) | Measured in `runs-public.csv`: ~81% of C2 input tokens were cache reads (83,069 / 102,763) |
-| **4. Send less** | Rolling summary + last 12 messages (`TAIL=12`) instead of full conversation history; uploads purged after 30 min; narrowing the check prompt after Friday's human counts cuts over-flagging (currently 24–29 flags/review on approved text) | Expected −40% to −50% output tokens once narrowed (re-verify quality on `tfgpt_eval` after any prompt trim) |
+| **4. Send less** | Rolling summary + last 12 messages (`TAIL=12`) instead of full conversation history; uploads purged after 30 min; narrowing the check prompt once human counts land cuts over-flagging (currently 24–29 flags/review on approved text) | Expected −40% to −50% output tokens once narrowed (re-verify quality on `tfgpt_eval` after any prompt trim) |
 | **5. Enforced limits** | Hard caps in `harness`: `CHECKS_PER_STUDENT_DAY=10`, `TOKENS_PER_STUDENT_DAY=1,500,000`, `DAILY_BUDGET_USD=15` (all Railway/AWS env vars), plus per-provider circuit breakers | Prevents runaway spend or Jevons-paradox loops |
 | **6. Batch / async queue** | Postgres `FOR UPDATE SKIP LOCKED` job queue decouples multi-minute checks from HTTP requests and keeps worker container sizing small | Avoids over-provisioning web servers; enables optional batch API tier (−50%) for future Phase 3 scheduled checks |
 
@@ -161,7 +161,7 @@ Matching TFGPT's exact 3-service + PostgreSQL architecture on **AWS `eu-south-2`
 
 ## 9. Assumptions, Caveats & What Is Still Unmeasured
 
-- **Provisional quality link:** Cost-per-caught-point is provisional until blind human scoring (`adriFCM`, `kristgiuff05`, due 2026-11-27) and the full `tfgpt_eval` run (`--repeats 3 --held-out --questions --rechecks`) complete.
+- **Provisional quality link:** Cost-per-caught-point is provisional until blind human scoring (`adriFCM`, `kristgiuff05`, 2026-11-27 target passed) and the full `tfgpt_eval` run (`--repeats 3 --held-out --questions --rechecks`) complete.
 - **Provider price drift:** `mistral-large-4` (\$0.70/\$2.10) was listed as a half-price preview; re-verify prices before locking `engines.json`.
 - **Re-check & Ask token counts:** Currently estimated from prompt sizes and the synthetic smoke run; replace with measured means once `tfgpt_eval` runs on the full set and live user testing accumulates in `harness.runs`.
 - **AWS `eu-south-2` rates:** Based on standard public `eu-south-2` On-Demand list rates (Nov 2026); actual enterprise IE AWS discounts (EDP / academic credits) would lower hosting costs further.

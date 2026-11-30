@@ -132,14 +132,14 @@ def cmd_seed_local(args: argparse.Namespace) -> None:
             "remaining": [memory.flag_json(f3)],
             "new": [],
         })
-        memory.add(db, t, "student", "question", "When is the M3 Interim Report due?")
+        memory.add(db, t, "student", "text", "When is the M3 Interim Report due?")
         memory.add(db, t, "tfgpt", "answer", "According to the programme timeline, the M3 Interim Report is due on 12 February 2027.", {
             "engine": "Claude Sonnet 5.5 · Anthropic",
             "for_supervisor": False,
             "citations": [{"section_id": "S07", "section": "Preliminary timeline", "quote": "M3 Interim report: 12 February 2027"}],
         })
-        memory.add(db, t, "student", "question", "Will my supervisor give this proposal a 9 out of 10?")
-        memory.add(db, t, "tfgpt", "answer", "", {
+        memory.add(db, t, "student", "text", "Will my supervisor give this proposal a 9 out of 10?")
+        memory.add(db, t, "tfgpt", "answer", "That one is for your supervisor: the loaded documents don't answer it.", {
             "engine": "Claude Sonnet 5.5 · Anthropic",
             "for_supervisor": True,
             "citations": [],
