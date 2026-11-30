@@ -24,7 +24,9 @@
 - Evidence needed: Conversations with supervisors and IE staff about tailoring, investing and promoting
 
 ## Riskiest assumption
-**Current (team decision, recorded on 2026-11-24):** students' own AI and TFGPT will coexist. TFGPT is not meant to replace the AI they already use. Untested with a real tool
+**Current (team decision, recorded on 2026-11-24):** students' own AI and TFGPT will coexist. TFGPT is not meant to replace the AI they already use
+
+**Tested once, 2026-11-30, on the live build:** passed at the threshold. 6 of 10 final-year Data and Business Analytics students finished the check in TFGPT and changed something because of a flag; 6 said they'd use it alongside their own AI and 1 instead of it (user-feedback.md, round 2). The evidence is one 35-minute session, exactly at the threshold, and the "would use it" answers are stated intentions. Use over a real deliverable is still untested (ERRC.md falsifier 1)
 
 **Why it changed:** "instead of" was a naive assumption. Students keep the AI they already know, and the evidence below already leaned towards alongside (decision-record.md, "Pivot on 2026-11-24")
 
