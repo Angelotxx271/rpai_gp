@@ -324,7 +324,7 @@ def create_app(database: Database | None = None, advisor: httpx.Client | None = 
         payload = {"student_ref": s.id, "session_id": str(session_id), "topic": s.topic,
                    "question": body.question, "engine": s.engine_choice}
         req = advisor.build_request("POST", "/internal/ask", json=payload, headers={HEADER: internal_token()},
-                                    timeout=httpx.Timeout(900, connect=10))
+                                    timeout=(10.0, 900.0, 900.0, 900.0))  # connect, read, write, pool (httpx & httpx2)
         try:
             r = advisor.send(req, stream=True)
         except httpx.HTTPError as ex:

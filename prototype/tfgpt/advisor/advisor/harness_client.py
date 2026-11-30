@@ -18,7 +18,7 @@ class Harness:
         """Yields (event, data) from the harness. Raises ServiceError before the first event if it refuses."""
         try:
             with self.c.stream("POST", "/v1/stream", json=body, headers={HEADER: internal_token()},
-                               timeout=httpx.Timeout(900, connect=10)) as r:
+                               timeout=(10.0, 900.0, 900.0, 900.0)) as r:  # connect, read, write, pool (httpx & httpx2)
                 if r.status_code >= 400:
                     r.read()
                     raise error_of(r)
