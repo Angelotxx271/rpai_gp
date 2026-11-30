@@ -58,6 +58,19 @@ def test_a_broken_file_is_a_clear_error_not_a_crash():
     assert e.value.error == "unsupported_file"
 
 
+def test_a_scanned_empty_pdf_returns_clear_error():
+    import pymupdf
+
+    doc = pymupdf.open()
+    doc.new_page()  # blank / image-only page with no text layer
+    data = doc.tobytes()
+    doc.close()
+    with pytest.raises(ExtractError) as e:
+        extract("scanned.pdf", data)
+    assert e.value.status == 415 and e.value.error == "unsupported_file"
+    assert "scanned PDF" in e.value.message
+
+
 def test_the_upload_endpoint_returns_text_and_words_and_stores_nothing(stack):
     stack.start()
     r = stack.post("/api/extract", files={"file": ("p.docx", make_docx(TEXT))})
