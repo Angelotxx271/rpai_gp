@@ -1,7 +1,7 @@
 # Security & Safety Audit Record
 
-**Last audited:** 2026-11-26  
-**Audited commit on `main`:** `135115b` (PR #37, Phase 1 build)  
+**Last audited:** 2026-11-30  
+**Audited commit on `main`:** `7493a30` (post-PR #55 CodeQL remediation & PR #54 merge; re-verify on `final` tag before hand-in)  
 **Purpose:** Evidence record for the Security controls required in `downloads/final-project-guide.md` (Section 6) and Definition of Done in `specs/2026-11-25-*/validation.md`.
 
 ---
@@ -15,6 +15,7 @@
 | 2026-11-25 | `gitleaks` (PR #37 pre-merge check) | Full history at PR #37 (`82` commits reported in PR #37) | 0 leaks | Reported in PR #37 description |
 | 2026-11-26 | `gitleaks v8.30.1` | `main` (`135115b`: 79 non-merge commits / 118 total incl. merges, 1.84 MB) | **0 leaks** (`exit 0`) | Command: `gitleaks git --log-opts="main" --redact --verbose` |
 | 2026-11-26 | `gitleaks v8.30.1` | `--all` refs (85 non-merge commits, 1.87 MB) | **0 leaks** (`exit 0`) | Command: `gitleaks git --log-opts="--all" --redact --verbose` |
+| 2026-11-27 | `gitleaks` (GitHub Actions `Security Checks`) | Full history on `main` (`7493a30`, post-PRs #52–#55) | **0 leaks** (`success`) | Automated workflow `.github/workflows/security.yml` on `main` (`7493a30`) |
 
 ### Historical finding disclosed and remediated (`STATS_KEY`)
 
@@ -45,12 +46,12 @@
 
 ## 2. Bounded Permissions & Service Isolation
 
-Verified directly against `prototype/tfgpt/` on commit `135115b`:
+Verified directly against `prototype/tfgpt/` on `main` (`7493a30`):
 
-- **Network boundary:** Only `web` has a public Railway domain. `advisor` (`advisor.railway.internal:8000`) and `harness` (`harness.railway.internal:8000`) have no public URLs and communicate only over Railway's private network.
+- **Network boundary:** Only `web` has a public Railway domain. `advisor` (`advisor.railway.internal:8000`) and `harness` (`harness.railway.internal:8000`) have no public URLs and communicate only over Railway's private network. Local runs bind loopback (`::1`) by default (`tfgpt_shared/serve.py`); containers set `ENV BIND_HOST=::`.
 - **Internal service auth (`prototype/tfgpt/shared/tfgpt_shared/internal.py`):** Every internal endpoint on `advisor` and `harness` enforces `Depends(require_internal)` checking `X-Internal-Token` with constant-time `hmac.compare_digest`; missing or mismatched tokens return `401`.
-- **Admin pack loader (`prototype/tfgpt/web/web/app.py:340-351`):** `POST /api/admin/pack` checks `x-admin-token` against `ADMIN_TOKEN` using `hmac.compare_digest`, returns `404` when unset or invalid (hiding the endpoint), and enforces a 2 MB size cap (`413`).
-- **Browser & transport hardening (`prototype/tfgpt/web/web/app.py:33-34,131-143,178-180`):**
+- **Admin pack loader (`prototype/tfgpt/web/web/app.py:348-360`):** `POST /api/admin/pack` checks `x-admin-token` against `ADMIN_TOKEN` using `hmac.compare_digest`, returns `404` when unset or invalid (hiding the endpoint), and enforces a 2 MB size cap (`413`).
+- **Browser & transport hardening (`prototype/tfgpt/web/web/app.py:36-37,126,138-150,184-186`):**
   - OpenAPI/Swagger UI disabled in production (`docs_url=None, redoc_url=None, openapi_url=None`).
   - Strict Content-Security-Policy: `default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; font-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'`.
   - Additional headers: `X-Content-Type-Options: nosniff`, `Referrer-Policy: same-origin`, `X-Frame-Options: DENY`, and `Cache-Control: no-store` on `/api/*`.

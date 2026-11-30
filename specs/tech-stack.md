@@ -1,6 +1,6 @@
 # Tech stack
 
-Version 0.5, 2026-11-26. Status: Phase 1 built & live on Railway; team lock-in of final default engine and post-spike narrowing still pending. Decisions confirmed by Angelotxx271 on 2026-11-26: Phase 1 stack choices as built, daily caps (`10 checks`, `1.5M tokens/student/day`, `$15/day`), automatic Haiku compaction (`COMPACT_ENGINE=haiku`), syllabus privacy cleared for internal course prototype, OpenRouter/Mistral keys deferred until uploaded.
+Version 0.6, 2026-11-30. Status: Phase 1 built & live on Railway; team lock-in of final default engine and post-spike narrowing still pending. Decisions confirmed by Angelotxx271 (2026-11-26 & 2026-11-30): Phase 1 stack choices as built, daily caps (`10 checks`, `1.5M tokens/student/day`, `$15/day`), automatic Haiku compaction (`COMPACT_ENGINE=haiku`), syllabus privacy cleared for internal course prototype, OpenRouter/Mistral keys deferred until uploaded, IE University × `xenex.space` UI rework, and all 9 CodeQL alerts remediated.
 
 ## First prototype
 A Data and Business Analytics student checks their TFG work against the rubric, sees whether they're on track with their topic and requirements, gets comments on their work, and can ask for general information about the stage they're in [Team decision]
@@ -16,7 +16,7 @@ Our own approach, built from scratch: Angelotxx271's suggestion, not a reference
 
 | Layer | Choice | Why | Status |
 |---|---|---|---|
-| Student screen | One continuous chat page, static HTML + CSS + vanilla JS served by the web service, Server-Sent Events for streaming; no new chats, the thread lives as long as the TFG | The pilot's house style, no build step, Python only behind it; the experience must be effortless: the student opens it and it picks up where they left off [Angelotxx271, 2026-11-25] | Team decision: proposed, lock-in pending |
+| Student screen | One continuous chat page, static HTML + CSS + vanilla JS served by the web service, Server-Sent Events for streaming; no new chats, the thread lives as long as the TFG | No build step, Python only behind it, strict CSP, IE University × `xenex.space` dark/light UI; the experience must be effortless: the student opens it and it picks up where they left off [Angelotxx271, 2026-11-25 / 2026-11-27] | Team decision: built & deployed, team lock-in pending |
 | Checking and answers | Three FastAPI services, split from day one: web (page, sessions), advisor (checks, flags, re-checks, stage answers, jobs), harness (every model call), plus an eval CLI and one shared internal package | Angelotxx271 works that way and the advisor-spike harness already separates engines, runs and judge, so it becomes the harness service with adaptation, not a rewrite (prototype/advisor-spike/, PR #30) | Team decision: proposed, lock-in pending |
 | AI model | A config-driven model registry with three adapter kinds (OpenAI-compatible, Anthropic, Ollama), adapted from the spike's engines.json through three providers: OpenRouter, Anthropic, Mistral (GLM and Mistral models; credits currently exhausted, kept configured); Ollama stays dev/benchmark only. Students see the exact model and vendor and choose from our offered list; **no default engine until Angelotxx271 names one**, which is then a registry variable change, nothing more | Vendor independence, redundancy by switching, and engine choice for students [Angelotxx271, 2026-11-25]; the registry pattern is proven (PR #30) | Team decision: proposed, lock-in pending; default engine: by Angelotxx271's call only |
 | A/B testing | An experiments table assigns models per task (stable hash of student + experiment); a student's own model choice overrides the assignment and is logged; every run logs engine, prompt hash, tokens in, tokens out, seconds, cost, retries, fallback | Tests which models students actually use best, by numbers instead of opinions, and feeds cost-benchmark.md; the spike's run record is the shape | AI-proposed, lock-in pending |
@@ -29,7 +29,7 @@ Our own approach, built from scratch: Angelotxx271's suggestion, not a reference
 | Database | PostgreSQL on Railway, one instance, one schema per service (app, advisor, harness, eval), SQLAlchemy + Alembic | Checks take minutes and must survive restarts, so jobs, checks, flags and runs live in the database; one instance keeps the Railway bill down, schemas keep each service's ownership clear | AI-proposed, lock-in pending |
 | Tasks and jobs | A Postgres queue (SELECT … FOR UPDATE SKIP LOCKED) in the advisor service: async checks, auto-compaction, purges | A C2 check took 150–265 seconds on Claude and about 103k input tokens over its two turns in the spike (run log, PR #31), so it cannot block a request; the student sees progress | AI-proposed, lock-in pending |
 | Deployment | Railway, same project as the landing page and pilot: each FastAPI service is its own Railway service, deployed by railway up from its folder; only web is public, the rest talk on the private network with a shared internal token | The landing and pilot already run there [Team decision]; internal traffic never leaves Railway, and the public repo stays clean of secrets | Team decision: proposed, lock-in pending |
-| Evaluation | The eval CLI reuses the spike's method: blind judge, the 18-point ground truth plus a public synthetic set with planted issues and one prompt injection, reports per engine | Engine quality and cost by independent numbers, repeatable as models and prompts change | AI-proposed, lock-in pending |
+| Evaluation | The eval CLI (`tfgpt_eval`) scores the public synthetic set (`eval/data/`: planted issues, clean controls, re-check pairs, questions, prompt injections) deterministically in code and reads online/A/B rollups from Postgres; the 18-point private ground truth & blind human-scorer sheets remain in `prototype/advisor-spike/` | Engine quality and cost by independent numbers, repeatable as models and prompts change | AI-proposed, built in Phase 1, team lock-in pending |
 | Source check | Code, not AI, hides any flag whose quote or guideline section isn't real | Keeps the promise that every flag cites its source | Team decision: proposed by AI, accepted |
 
 ## How the layers fit together
@@ -48,7 +48,7 @@ eval CLI (by hand or cron): arms, blind judge, reports
 
 ### Model harness
 - **Registry**: the spike's engines.json pattern, seeded into the database; every engine names its key by environment variable only (never the key), context size, price per million tokens in/out, concurrency cap, enabled flag. Providers: openrouter, anthropic, mistral; Ollama engines stay off in production
-- **Adapters**: OpenAI-compatible (OpenRouter, Mistral, GLM), Anthropic, Ollama, with streaming; fallback chains must cross providers, because GLM and Mistral share api.mistral.ai and one failure domain
+- **Adapters**: OpenAI-compatible (OpenRouter, Mistral, GLM), Anthropic, Ollama, with streaming; target fallback chains cross providers because GLM and Mistral share `api.mistral.ai` and one failure domain *(note: while OpenRouter and Mistral credits stay pending upload in Phase 1, `engines.json` temporarily falls back within Anthropic `opus ↔ sonnet` until a second provider key is enabled)*
 - **Routing**: per task an ordered chain; retries with backoff on 429/5xx/timeouts, then the next engine; a circuit breaker per provider; per-student daily token/check caps; every switch is logged
 - **Run log**: the spike's per-run record, kept verbatim in shape: model, prompt hash, tokens, seconds, cost, retries, fallback used, experiment, arm, status
 - **Rejected**: LiteLLM proxy (a magic dependency; our adapters are about 150 lines and explainable in the presentation). Kept from the spike: the official Anthropic SDK for the Anthropic adapter (streaming, typed errors, prompt caching, as the spike harness already calls it); OpenAI-compatible and Ollama go over httpx, as the spike's plain HTTP calls do
@@ -62,28 +62,27 @@ eval CLI (by hand or cron): arms, blind judge, reports
 ### Model choice by students, and A/B
 - The picker shows the exact model and vendor, from our offered list, and remembers the student's choice [Angelotxx271, 2026-11-25]
 - Experiments assign engines per task silently; a choice overrides and is logged, and switching between models is tracked, since switching away is itself a signal
-- Online metrics: flags resolved on re-check, flags dismissed, thumbs, latency, cost, revisits. Offline metrics: the eval CLI's caught / correct extra / wrong / taste against the ground truth, plus over-flagging on approved-style text
-- CSV exports for the blind human scorers, as in the pilot's export
+- Online metrics (`python -m tfgpt_eval online`): flags resolved on re-check, flags dismissed, thumbs, latency, cost, revisits. Offline metrics: `tfgpt_eval run` deterministic scoring on the public synthetic set (`eval/data/`), alongside the advisor spike's blind human-scorer CSV exports (`prototype/advisor-spike/`)
 
 ### Data model
 ```
-app:      students (alias, degree, topic) · sessions · messages · token hashes
-advisor:  programmes · doc_packs · documents · checks · flags · prompt_templates · compactions · jobs
+app:      students (alias, degree, topic) · sessions · token_hashes
+advisor:  programmes · doc_packs · documents · threads · messages · checks · flags · compactions · jobs
 harness:  engines · runs · circuits
-eval:     experiments · assignments · ground_truth · verdicts · rollups
+eval:     experiments · assignments
 ```
 No real names beyond what the pilot already allowed; aliases in student-facing text
 
 ### What the advisor spike says so far (judge first pass; human counts pending)
-Source: spikes.md, Results protocol v2 (PR #31, #32; scorer and second checker by Friday 27 November)
+Source: spikes.md, Results protocol v2 (PR #31, #32; human blind scoring target 2026-11-27 passed, counts still pending)
 - **Falsifier 3**: the stand-in (C2) on Claude Opus 5.5 missed 11 of 18 points (61%), above the 40% line → if the people agree, the check is narrowed before students try it. Narrowing, as decision-record.md defines it: restrict the check to what it flags reliably (guidelines, format, scope and deliverable rules first, the G-type points) instead of claiming to catch everything a supervisor would, say so plainly in the product, and re-test the narrowed check on the ground truth before students see it. Once the product is built, the loop repeats on the real thing: re-measure the miss rate with the eval CLI, narrow again if it still misses, and re-test that too [Angelotxx271, 2026-11-25]. So the check prompt is registry-narrowable per stage and section, and that is a build input, not a nice-to-have
-- **Over-flagging**: 16–36 flags on the approved version per review → narrowing also cuts noise, which trust needs
+- **Over-flagging**: 11–36 flags on the approved version per review (16–36 on cloud models; 11–18 on local Qwen) → narrowing also cuts noise, which trust needs
 - **Cost and time**: a C2 check cost a median $0.52 on Opus ($0.37–0.72) and $0.39 on Sonnet ($0.29–0.49), took 150–265 seconds, about 103k tokens in over two turns (runs-public.csv) → async jobs, budget caps, and the pricing input for cost-benchmark.md
 - **Falsifier 4, flags half**: Opus given everything pasted and Sonnet used as usual matched the stand-in in 2 of 3 rounds → plain flag quality is not the differentiator; the zero-effort preloaded context, the memory and the re-check loop are, which is what these layers build
 - Mistral API credits ran out mid-run; engines stay configured, off until refilled
 
 ### Build order once the team locks the choices
-1. Human counts (Friday 27 November) decide narrow-or-not; the narrowed check prompt and the ground-truth set come from the spike
+1. Human counts (2026-11-27 target passed; still pending) decide narrow-or-not; the narrowed check prompt and the ground-truth set come from the spike
 2. web + advisor + harness + Postgres on Railway: check → flags with citations; re-check → solved diff; stage answers; picker, experiments, run log; the A/B data then accumulates by itself
 3. Validation is roadmap.md's "coexist" test, unchanged
 
@@ -116,7 +115,7 @@ Source: spikes.md, Results protocol v2 (PR #31, #32; scorer and second checker b
 
 ## Blockers
 - Team review of this write-down and the three Phase 1 feature specs (`specs/2026-11-25-*/`). Owner: the team
-- Model choice (`DEFAULT_ENGINE`) waits for the protocol v2 human counts (scorer `adriFCM`, second checker `kristgiuff05`, due Friday 27 November)
+- Model choice (`DEFAULT_ENGINE`) waits for the protocol v2 human counts (scorer `adriFCM`, second checker `kristgiuff05`; 2026-11-27 target passed, still pending)
 - Resolved (2026-11-26, Angelotxx271): syllabus external-AI check is treated as cleared for this internal university course prototype (institutional clearance stays part of Falsifier 2 before any real IE rollout). Rubric check (`spikes.md` Spike C): full BDBA TFG syllabus 2026-27 (including evaluation criteria references) is loaded in the pack; a separate standalone rubric file is not separately listed
 - Keys/credits to upload later (non-blocking — harness adapters & registry stay ready to flip on via Railway variables without code changes): `OPENROUTER_API_KEY` and `MISTRAL_API_KEY` credit refill. Owner: `Angelotxx271`
 - After the counts: the narrowing decision (`decision-record.md`), which shapes the check prompt. Owner: the team
@@ -131,5 +130,5 @@ Source: spikes.md, Results protocol v2 (PR #31, #32; scorer and second checker b
 |---|---|---|---|---|
 | 2026-11-25 | Store thread messages in the `advisor` schema rather than `app` | `advisor` builds every model prompt context and runs compaction sweeps; keeping messages in `app` would force cyclic HTTP calls between `web` and `advisor` | Storing messages in `app` and fetching them from `advisor` | A second non-advisor product feature needs independent message ownership |
 | 2026-11-25 | Expose a token-protected pack upload endpoint (`POST /api/admin/pack`, returning `404` unless `ADMIN_TOKEN` matches) on `web` | Railway PostgreSQL has no public network address, so `advisor.loadpack --url` needs a secure path from the team's machine without ever committing IE documents to git | Opening Postgres to the public internet or committing IE guidelines to the public repo | IE supplies an authenticated Blackboard/Campus Online API feed |
-| 2026-11-25 | Bind each FastAPI service on one dual-stack IPv6/IPv4 socket (`::`) via `tfgpt_shared.serve` | Railway's private internal network (`*.railway.internal`) resolves to IPv6; binding `0.0.0.0` alone breaks service-to-service calls on Railway | Separate IPv4 and IPv6 listeners or public inter-service HTTP calls | Migrating to an AWS VPC configured strictly for IPv4 |
+| 2026-11-25 *(updated 2026-11-27, PR #55)* | Default `tfgpt_shared.serve` to loopback (`BIND_HOST=::1`) locally and set `ENV BIND_HOST=::` in the three Dockerfiles for dual-stack IPv6/IPv4 on Railway | Railway's private internal network (`*.railway.internal`) resolves to IPv6, while defaulting local runs to `::1` avoids exposing local dev sockets to all interfaces (remediated CodeQL `py/bind-socket-all-network-interfaces`) | Hardcoding `::` unconditionally or binding IPv4 `0.0.0.0` alone (which breaks Railway internal IPv6 calls) | Migrating to an AWS VPC configured strictly for IPv4 |
 | 2026-11-26 | Keep automatic thread compaction on `claude-haiku-5-5` inside `advisor`'s existing background sweep | Costs ~\$0.00035 per compaction via the existing `ANTHROPIC_API_KEY` and `harness` service; requires zero extra container deployment | Deploying a separate local/hosted compaction model or skipping summaries | Haiku pricing/availability changes or local IE cluster hosts all tasks |

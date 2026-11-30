@@ -91,7 +91,7 @@ Status: OBSERVED by the team on its own work, n = 2; evidence strength LOW as va
 
 ## Advisor comparison (protocol v2, accepted on 2026-11-24 before any run)
 
-Owner Angelotxx271; scorer and second checker as in decision-record.md. Results by Friday 27 November 2026. Reported separately from v1 runs. Proposed by AI, accepted by the student on 2026-11-24
+Owner Angelotxx271; scorer and second checker as in decision-record.md. Target date Friday 27 November 2026 passed with human blind scoring still pending (judge first-pass counts recorded below). Reported separately from v1 runs. Proposed by AI, accepted by the student on 2026-11-24
 
 **Question:** on one real proposal with three rounds of written supervisor comments, how much of what the supervisor flagged does each route find, round by round? It reads falsifier 3 (the 40% miss rate) and the flags half of falsifier 4. The effort half (minutes) stays with Spike A
 
@@ -153,9 +153,9 @@ Run on 2026-11-25 on harness commit `8b8c8cf` (`prototype/advisor-spike/`). Thes
 **Reading, provisional (judge first pass only; it changes no decision until the people's counts are in):**
 - **Falsifier 3:** the stand-in (C2) on Claude Opus 5.5 missed 11 of the 18 points (61%), above the 40% line. If the people's counts agree, falsifier 3 holds and the check is narrowed (decision-record.md)
 - **Falsifier 4, flags half:** Claude Opus 5.5 with everything pasted (C1) and Claude Sonnet 5.5 used as usual (C0) gave the same flags as the stand-in in 2 of 3 rounds, so for those two routes the flags half holds and falsifier 4 would turn on effort alone. Opus used as usual (C0) and Sonnet with everything pasted (C1) matched in 1 round, and the GLM and Mistral routes in none
-- Every route also raised correct problems the supervisor didn't comment on (1.8 to 8.6 per review), and flagged the approved version 16 to 36 times per review
+- Every route also raised correct problems the supervisor didn't comment on (1.8 to 8.6 per review), and flagged the approved version 11 to 36 times per review (16 to 36 on cloud models; 11 to 18 on local Qwen)
 - **Local engine:** Qwen 3.6 35B-A3B on one RTX 5070 (12 GB) caught 1 or 2 of the 18 points on every route (89 to 94% missed) and made the most wrong flags (3.3 to 6.1 per review). At about 1.6 to 3.5 minutes a run it costs nothing per call (1.7 hours for all 36), but on this proposal it is not a candidate engine for the check
-- Claude cost $23.80 for 72 runs; judging all 173 scored runs cost $13.13; GLM and Mistral costs come from the Mistral console
+- Claude cost $23.80 for 72 runs; judging all 173 scored runs cost $13.13; GLM and Mistral per-run costs are computed from Mistral's published token rates in `prototype/cost-benchmark.md` (and remain unpriced in `harness/engines.json` until re-verified on credit refill)
 
 ## Results
 
@@ -167,7 +167,7 @@ Run on 2026-11-25 on harness commit `8b8c8cf` (`prototype/advisor-spike/`). Thes
 
 ### Spikes A and B (v1 manual stopwatch table — superseded by Protocol v2)
 
-*Protocol v1's manual stopwatch runs were superseded on 2026-11-24 by **Protocol v2** (173 automated runs across 5 engines × 3 routes × 4 proposal versions, reported in the **Results, protocol v2** table above and `prototype/advisor-spike/results/`). What remains open from Spike A is the **student-active effort (minutes)** half of Falsifier 4; the flags half and Falsifier 3 miss rate are covered by Protocol v2 (human blind scoring due 2026-11-27).*
+*Protocol v1's manual stopwatch runs were superseded on 2026-11-24 by **Protocol v2** (173 automated runs across 5 engines × 3 routes × 4 proposal versions, reported in the **Results, protocol v2** table above and `prototype/advisor-spike/results/`). What remains open from Spike A is the **student-active effort (minutes)** half of Falsifier 4; the flags half and Falsifier 3 miss rate are covered by Protocol v2 (2026-11-27 target for human blind scoring passed; counts still pending).*
 
 ## What goes where
 

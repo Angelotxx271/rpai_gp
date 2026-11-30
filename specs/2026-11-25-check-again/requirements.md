@@ -1,6 +1,6 @@
 # Requirements: Check again
 
-Feature 2 of Phase 1 in `../roadmap.md`. Branch `dev/angel-phase-1-build`. Version 0.1, 2026-11-25. Status: draft, team review pending. Drafted by an AI coding agent from the constitution; AI-proposed lines wait for the team
+Feature 2 of Phase 1 in `../roadmap.md`. Merged via PR #37. Version 0.1, 2026-11-25. Status: built, team lock-in pending. Drafted by an AI coding agent from the constitution; AI-proposed lines wait for the team
 
 ## Why this feature
 The re-check loop is what plain AI doesn't give for the same effort: the spike's flags half of falsifier 4 held (Opus with everything pasted and Sonnet used as usual matched the stand-in in 2 of 3 rounds), so the value has to come from the preloaded context, the memory and the re-check (`../tech-stack.md`, spike section) [Evidence-supported: spikes.md, judge first pass]. It tests whether students come back to TFGPT after revising, which is half of "coexist" [AI-proposed]

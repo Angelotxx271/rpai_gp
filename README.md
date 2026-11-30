@@ -64,7 +64,7 @@ Phase 1 (Data and Business Analytics · Full Proposal) implements one critical f
 ### 5. Agent Use & Orchestration Rationale
 - **Lead agent vs. subagents & model roles:** Frontier lead agents (Claude Opus 5.5, Gemini high) handled architecture, specs, multi-service implementation, and security audits; bounded review subagents (Claude Sonnet 5.5) checked scripts, market sources (200 claims), and the advisor-spike harness (catching real scoring/resume/budget bugs); Mistral Vibe (`GLM 5.3`) drafted the v0.3 tech stack and v0.1 cost benchmark; **Claude Haiku 5.5** handles automatic runtime thread compaction (`~\$0.00035/fold`).
 - **Agent-stack choices:** Used [`AGENTS.md`](AGENTS.md) + [`CLAUDE.md`](CLAUDE.md) (`@AGENTS.md`), course helper prompts in `downloads/`, and targeted review subagents. Intentionally omitted custom MCP servers, custom hooks, and multi-agent runtime orchestration inside TFGPT itself because single-pack deterministic injection (`C2`) + Python post-verification + Postgres job queue solve the problem with lower latency, cost, and failure surface.
-- **Verification:** Every delegated output was verified mechanically (80 offline `tfgpt` tests on SQLite & Postgres 17, 55 offline spike tests, `gitleaks`, YAML/link checks) or reviewed by a human before merge (`evidence-log/ai-usage-log.md`).
+- **Verification:** Every delegated output was verified mechanically (82 offline `tfgpt` tests on SQLite & Postgres 17, 55 offline spike tests, `gitleaks`, CodeQL, Bandit, `pip-audit`, `npm audit`, YAML/link checks) or reviewed by a human before merge (`evidence-log/ai-usage-log.md`).
 
 ---
 
@@ -99,8 +99,10 @@ Full local run, document-pack upload, evaluation CLI, and Railway deploy command
 ```text
 rpai_gp/
 ├── AGENTS.md                          Coding-agent scope, rules, and check commands
+├── CLAUDE.md                          Claude Code pointer (`@AGENTS.md`)
 ├── README.md                          Entry point, submission links, and Phase Evidence Pack
 ├── SECURITY.md                        Security policy and vulnerability reporting
+├── assets/                            Brand logo (`tfgpt-logo.png`)
 ├── .github/
 │   ├── dependabot.yml                 Automated dependency updates (pip, npm, Docker, Actions)
 │   └── workflows/
@@ -112,7 +114,7 @@ rpai_gp/
 ├── downloads/                         Verbatim course helpers & final-project-guide.md (do not edit)
 ├── evidence-log/                      Living Venture Evidence Log (opportunity, assumptions, goals,
 │                                      JTBD, personas, market, ERRC, experiments, spikes, security-audit,
-│                                      decision-record, ai-usage-log; user-feedback & pricing-and-metrics pending)
+│                                      pricing-and-metrics, decision-record, ai-usage-log; user-feedback pending)
 ├── specs/
 │   ├── mission.md                     Product constitution: purpose, promise, core flow, non-goals
 │   ├── tech-stack.md                  Architecture, model harness, run rules, undo rules, ADRs
@@ -121,9 +123,12 @@ rpai_gp/
 │   ├── 2026-11-25-check-again/        Sub-feature 2: requirements.md, plan.md, validation.md
 │   └── 2026-11-25-ask-the-documents/  Sub-feature 3: requirements.md, plan.md, validation.md
 ├── prototype/
-│   ├── tfgpt/                         Phase 1 build: shared/, web/, advisor/, harness/, eval/, tests/
+│   ├── tfgpt/                         Phase 1 build: shared/, web/, advisor/, harness/, eval/, scripts/, tests/
 │   ├── advisor-spike/                 Protocol v2 multi-engine spike harness, tests, public counts
 │   ├── briefs/                        Build briefs and reports for all three Phase 1 sub-features
+│   ├── cost-benchmark.md              Measured spike/smoke token costs, RTX 5070 math, AWS scaling & levers
+│   ├── backup-demo.html               Zero-dependency offline presentation backup replay
+│   ├── advisor-view-mockup.html       Clickable flags-only advisor mock-up for Test 2 interviews
 │   ├── prototype-v0.pdf               Historical Wizard-of-Oz kit
 │   └── prototype-v0-backup.png        Historical Wizard-of-Oz backup screenshot
 ├── group-project-1-presentation/      Group Project I slides (HTML) and script (13 Oct 2026 record)
