@@ -85,7 +85,7 @@ This remains a hypothesis, not a validated blue ocean or confirmed business mode
 - Eliminate, Reduce and the guideline part of Raise come from market-research.md sections 4 and 7. The Create idea of a check TFGPT starts itself comes from ai-persona-03's HYPOTHESIS ("proactively flag"), not from the market evidence. Most cell wording is AI-proposed options that the student selected and confirmed
 - The cells for the student's own AI in the comparison table are AI inference except where a source is cited
 - The EU AI Act effect is UNKNOWN in both directions: dropping grading may help, and unprompted flags may count as steering learning; legal advice is needed
-- No row claims willingness to pay; whether students switch for the check is falsifier 1, still untested beyond one session
+- No row claims willingness to pay; whether students use TFGPT over a real deliverable (falsifier 1, reframed to coexist on 2026-11-24) passed one 35-minute classroom session on a local Docker Phase 1 build (`6/10`, `evidence-log/user-feedback.md`) and remains untested across repeated real-deliverable use
 
 **Considered and not taken into the grid**
 - An IE-rule-specific AI-use record (market-research.md section 7, implication 1): not taken into the grid; kept as an open option
@@ -101,7 +101,7 @@ This remains a hypothesis, not a validated blue ocean or confirmed business mode
 | Create | Unwanted or wrong flags could annoy students and push them back to their own AI |
 
 **Contradictions and unresolved gaps**
-- **Pivot on 2026-11-24:** the reconciliation below was replaced by "coexist", because "instead of" was a naive assumption (decision-record.md). Falsifier 1 is now tested by the "coexist" validation in roadmap.md, whose pass rule is still to be agreed before the test
+- **Pivot on 2026-11-24:** the reconciliation below was replaced by "coexist", because "instead of" was a naive assumption (decision-record.md). Falsifier 1 was tested once via the `roadmap.md` "coexist" test on 2026-11-30 (pass rule posted to team chat beforehand; `6 of 10` passed on a local Docker Phase 1 build, `evidence-log/user-feedback.md`; real-deliverable reuse and post-narrowing Railway retest still open)
 - "Instead of their AI of choice" (assumptions.md, goals.md, experiment-card.md) and "alongside" (market-research.md section 7) are reconciled as: instead of their AI of choice for the check, alongside it for everything else (falsifier 1). assumptions.md and goals.md now note that scope; the riskiest-assumption and Sprint Goal sentences themselves are unchanged
 - "Students will use AI no matter what" (opportunity.md need statement) and the first non-customer group (students who will not use AI for the check): the team holds both, the second as a smaller group
 - Concealment: the opportunity insight (a team hypothesis) says students care most about making work look not-AI, while Raise and Create need TFGPT to store the student's work

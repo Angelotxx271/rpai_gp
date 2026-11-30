@@ -54,7 +54,7 @@ Phase 1 (Data and Business Analytics · Full Proposal) implements one critical f
 - **Cost Benchmark:** [`prototype/cost-benchmark.md`](prototype/cost-benchmark.md) *(measured spike + smoke costs, Segovia RTX 5070 power/hardware math, Railway vs. AWS `eu-south-2` 100/1,000/2,000-student scaling, 6 cost levers)*
 - **Pricing & Metrics:** [`evidence-log/pricing-and-metrics.md`](evidence-log/pricing-and-metrics.md) *(delivery price floor, institutional B2B hypothesis, PMF evidence, 1 main metric + 3 guardrails)*
 - **Offline Backup & Advisor Mock-Up:** [`prototype/backup-demo.html`](prototype/backup-demo.html) · [`prototype/advisor-view-mockup.html`](prototype/advisor-view-mockup.html) · [`prototype/tfgpt/scripts/demo_reset.py`](prototype/tfgpt/scripts/demo_reset.py)
-- **User Testing & Iteration:** [`evidence-log/user-feedback.md`](evidence-log/user-feedback.md) *(round 1: Wizard-of-Oz pilot; round 2: "coexist" test on the live build, 2026-11-30, passed at 6 of 10; retest pending)*
+- **User Testing & Iteration:** [`evidence-log/user-feedback.md`](evidence-log/user-feedback.md) *(Round 1: Wizard-of-Oz pilot, late Sep 2026, 6/10; Round 2: "coexist" test on local Docker Phase 1 build, 2026-11-30, 6/10; Railway post-narrowing retest pending)*
 
 ### 4. Security, Safety & AI Traceability
 - **Security Policy & Recorded Audit:** [`SECURITY.md`](SECURITY.md) · [`evidence-log/security-audit.md`](evidence-log/security-audit.md) *(recorded `gitleaks` full-history scan, `aaa529f` historical remediation, network/permission boundaries, injection guards)*
@@ -62,9 +62,9 @@ Phase 1 (Data and Business Analytics · Full Proposal) implements one critical f
 - **AI Usage Log:** [`evidence-log/ai-usage-log.md`](evidence-log/ai-usage-log.md)
 
 ### 5. Agent Use & Orchestration Rationale
-- **Lead agent vs. subagents & model roles:** Frontier lead agents (Claude Opus 5.5, Gemini high) handled architecture, specs, multi-service implementation, and security audits; bounded review subagents (Claude Sonnet 5.5) checked scripts, market sources (200 claims), and the advisor-spike harness (catching real scoring/resume/budget bugs); Mistral Vibe (`GLM 5.3`) drafted the v0.3 tech stack and v0.1 cost benchmark; **Claude Haiku 5.5** handles automatic runtime thread compaction (`~\$0.00035/fold`).
+- **Lead agent vs. subagents & model roles:** Frontier lead agents (Claude Opus 5.5, Gemini high) handled architecture, specs, multi-service implementation, and security audits; bounded review subagents (Claude Sonnet 5.5) checked scripts, market sources (200 claims), and the advisor-spike harness (catching real scoring/resume/budget bugs); Mistral Vibe (`GLM 5.3`) drafted the v0.3 tech stack and v0.1 cost benchmark; **Claude Haiku 5.5** handles automatic runtime thread compaction (`~$0.00035/fold`).
 - **Agent-stack choices:** Used [`AGENTS.md`](AGENTS.md) + [`CLAUDE.md`](CLAUDE.md) (`@AGENTS.md`), course helper prompts in `downloads/`, and targeted review subagents. Intentionally omitted custom MCP servers, custom hooks, and multi-agent runtime orchestration inside TFGPT itself because single-pack deterministic injection (`C2`) + Python post-verification + Postgres job queue solve the problem with lower latency, cost, and failure surface.
-- **Verification:** Every delegated output was verified mechanically (82 offline `tfgpt` tests on SQLite & Postgres 17, 55 offline spike tests, `gitleaks`, CodeQL, Bandit, `pip-audit`, `npm audit`, YAML/link checks) or reviewed by a human before merge (`evidence-log/ai-usage-log.md`).
+- **Verification:** Every delegated output was verified mechanically (83 offline `tfgpt` tests on SQLite & Postgres 17, 55 offline spike tests, `gitleaks`, CodeQL, Bandit, `pip-audit`, `npm audit`, YAML/link checks) or reviewed by a human before merge (`evidence-log/ai-usage-log.md`).
 
 ---
 
@@ -114,7 +114,7 @@ rpai_gp/
 ├── downloads/                         Verbatim course helpers & final-project-guide.md (do not edit)
 ├── evidence-log/                      Living Venture Evidence Log (opportunity, assumptions, goals,
 │                                      JTBD, personas, market, ERRC, experiments, spikes, security-audit,
-│                                      pricing-and-metrics, decision-record, ai-usage-log; user-feedback pending)
+│                                      pricing-and-metrics, user-feedback, decision-record, ai-usage-log)
 ├── specs/
 │   ├── mission.md                     Product constitution: purpose, promise, core flow, non-goals
 │   ├── tech-stack.md                  Architecture, model harness, run rules, undo rules, ADRs
