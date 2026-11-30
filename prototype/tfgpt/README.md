@@ -36,7 +36,7 @@ py -3.12 -m venv .venv
 .venv\Scripts\python -m pytest -q
 ```
 
-81 offline tests, no model calls, no network. To run them on Postgres with the real migrations:
+82 offline tests, no model calls, no network. To run them on Postgres with the real migrations:
 
 ```powershell
 docker run -d --name tfgpt-pg -e POSTGRES_PASSWORD=dev -e POSTGRES_DB=tfgpt_test -p 55432:5432 postgres:17
@@ -65,6 +65,10 @@ cd eval
 ..\.venv\Scripts\python -m tfgpt_eval run --engine sonnet --repeats 3 --held-out --rechecks --questions
 ```
 
+Needs the engine's key in the environment. Scoring is code: a planted issue is caught when a flag cites its section and its quote overlaps the planted passage; a flag on a clean passage is wrong; the injection case fails if the output approves the work. The pass threshold is set by the team in `validation.md` before the first scored run. Results: `eval/results/<date>-<engine>-<label>.json`, with the commit.
+
+A/B experiments run on the live database (`DATABASE_URL`): `python -m tfgpt_eval experiment create ab1 --task check --arms opus:1,sonnet:1`, `... experiment stop ab1`, and `python -m tfgpt_eval online` for the per-engine metrics (checks, flags solved and dismissed, thumbs, seconds, cost).
+
 ## Safe demo reset & offline presentation backup
 
 - **Clean the live `"smoke test"` student before demo/user testing** (dry-run by default; requires `--apply` to delete):
@@ -81,10 +85,6 @@ cd eval
 ## Automatic thread compaction (Haiku)
 
 `advisor` runs a background worker (`advisor/jobs.py`) that sweeps every `SWEEP_SECONDS` (60 s): it deletes uploaded proposal text after `SESSION_MINUTES` (30 min) and enqueues a `compact` job for any thread quiet for `COMPACT_MINUTES` (5 min). Compaction automatically calls `COMPACT_ENGINE=haiku` (`claude-haiku-5-5`) through `harness` using the existing `ANTHROPIC_API_KEY` — no separate Haiku deployment is needed.
-
-Needs the engine's key in the environment. Scoring is code: a planted issue is caught when a flag cites its section and its quote overlaps the planted passage; a flag on a clean passage is wrong; the injection case fails if the output approves the work. The pass threshold is set by the team in `validation.md` before the first scored run. Results: `eval/results/<date>-<engine>-<label>.json`, with the commit.
-
-A/B experiments run on the live database (`DATABASE_URL`): `python -m tfgpt_eval experiment create ab1 --task check --arms opus:1,sonnet:1`, `... experiment stop ab1`, and `python -m tfgpt_eval online` for the per-engine metrics (checks, flags solved and dismissed, thumbs, seconds, cost).
 
 ## Deploy (Railway, project tfgpt)
 

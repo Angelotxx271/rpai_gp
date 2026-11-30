@@ -5,9 +5,9 @@ The page talks only to the web service, same origin. Every `POST`/`PATCH` sends 
 Errors come back as `{"error": "<code>", "message": "<text for the student>"}` with a 4xx/5xx status. Codes the page must handle: `no_student` (401: show onboarding), `choose_model` (409: open the model picker), `cap_reached` (429: show the message), `no_check_yet` (409), `too_long` (413), `unsupported_file` (415), `upstream` (502: show the message and a retry button).
 
 ## Student
-- `GET /api/me` → `{"student": null}` or `{"student": {"alias": "Ana" | null, "topic": "...", "programme": "Data and Business Analytics · Full Proposal"}, "engine": "opus" | null, "resume_code": "XXXX-XXXX-XXXX"}`
+- `GET /api/me` → `{"student": null}` or `{"student": {"alias": "Ana" | null, "topic": "...", "programme": "Data and Business Analytics · Full Proposal"}, "engine": "opus" | null, "resume_code": "XXXX-XXXX-XXXX-XXXX"}`
 - `POST /api/start` `{"topic": "...", "alias": "..." | null}` → same shape as `/api/me` (sets the cookie)
-- `POST /api/resume` `{"code": "XXXX-XXXX-XXXX"}` → same shape (sets the cookie), 404 `{"error":"unknown_code"}` if wrong
+- `POST /api/resume` `{"code": "XXXX-XXXX-XXXX-XXXX"}` → same shape (mints a fresh HttpOnly session cookie), 404 `{"error":"unknown_code"}` if wrong
 - `PATCH /api/me` `{"topic": "..."}` → same shape
 
 ## Models

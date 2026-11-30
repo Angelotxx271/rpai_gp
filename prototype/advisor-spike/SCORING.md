@@ -29,7 +29,7 @@ Both of you score **the same reviews, in order from L01**, because only reviews 
 - **Score alone.** Don't compare answers with each other before you hand them in. Where you two disagree, it counts as not matched
 - **Never paste a sheet or a review into any AI tool.** The sheets hold the key points written from the supervisor's comments and quotes from an unsubmitted thesis
 - Don't share the sheets, and don't ask which AI wrote which review. Angelotxx271 keeps the key (`map.json`) until scoring is over
-- Return your filled CSVs to Angelotxx271 privately by **Friday 27 November 2026**
+- Return your filled CSVs to Angelotxx271 privately (original target **Friday 27 November 2026** passed; return as soon as ready)
 
 ## What happens next
 

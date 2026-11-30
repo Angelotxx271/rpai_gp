@@ -1,6 +1,6 @@
 # Requirements: Check once
 
-Feature 1 of Phase 1 in `../roadmap.md`. Branch `dev/angel-phase-1-build`. Version 0.1, 2026-11-25. Status: draft, team review pending. Drafted by an AI coding agent from the constitution on Angelotxx271's instruction to start building (2026-11-25); every line marked AI-proposed waits for the team
+Feature 1 of Phase 1 in `../roadmap.md`. Merged via PR #37. Version 0.1, 2026-11-25. Status: built, team lock-in pending. Drafted by an AI coding agent from the constitution on Angelotxx271's instruction to start building (2026-11-25); every line marked AI-proposed waits for the team
 
 ## Why this feature
 The riskiest unknown is whether students' own AI and TFGPT coexist (`../roadmap.md` Phase 1) [Team decision: assumptions.md]. A real check is the first thing the "coexist" validation needs: until a student can put their proposal in and get cited flags back, there is nothing to coexist with [AI-proposed]. It also carries the spike's warning: the stand-in missed 61% of advisor points on the judge's first pass, so the check must show its sources and be narrowable (`../tech-stack.md`, spike section) [Evidence-supported: spikes.md, judge first pass; human counts pending]

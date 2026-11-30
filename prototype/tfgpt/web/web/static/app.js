@@ -630,9 +630,10 @@ function renderAnswer(m) {
   const d = m.data || {};
   const box = el("section", "msg tfgpt wide");
   if (d.for_supervisor) {
-    box.appendChild(el("p", "supervisor", "That one is for your supervisor"));
+    box.appendChild(el("p", "supervisor", m.text || "That one is for your supervisor: the loaded documents don't answer it."));
+  } else if (m.text) {
+    box.appendChild(el("p", "answer-text", m.text));
   }
-  if (m.text) box.appendChild(el("p", "answer-text", m.text));
   const cites = d.citations || [];
   if (cites.length) {
     const src = el("div", "sources");
