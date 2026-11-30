@@ -163,5 +163,5 @@ Matching TFGPT's exact 3-service + PostgreSQL architecture on **AWS `eu-south-2`
 
 - **Provisional quality link:** Cost-per-caught-point is provisional until blind human scoring (`adriFCM`, `kristgiuff05`, 2026-11-27 target passed) and the full `tfgpt_eval` run (`--repeats 3 --held-out --questions --rechecks`) complete.
 - **Provider price drift:** `mistral-large-4` (\$0.70/\$2.10) was listed as a half-price preview; re-verify prices before locking `engines.json`.
-- **Re-check & Ask token counts:** Currently estimated from prompt sizes and the synthetic smoke run; replace with measured means once `tfgpt_eval` runs on the full set and live user testing accumulates in `harness.runs`.
+- **Re-check & Ask token counts:** Currently estimated from prompt sizes and the synthetic smoke run; Round 2 user testing (`2026-11-30`) ran on a torn-down local Docker build (URL mix-up), so replace estimates with measured means once `tfgpt_eval` runs on the full set and live Railway cohort runs accumulate in `harness.runs`.
 - **AWS `eu-south-2` rates:** Based on standard public `eu-south-2` On-Demand list rates (Nov 2026); actual enterprise IE AWS discounts (EDP / academic credits) would lower hosting costs further.

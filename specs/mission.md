@@ -19,6 +19,6 @@ Give topic and work; see what doesn't fit, point by point; revise; recheck; ask 
 - No supervisor view or self-starting checks yet [Team decision]
 
 ## Open
-- Will students' own AI and TFGPT coexist? [Missing: assumptions.md]
+- Will students' own AI and TFGPT coexist? [Evidence-supported, one 35-min local Docker session: 6/10 in `evidence-log/user-feedback.md`; repeated use over a real deliverable still open]
 - Does a general AI match it? Does TFGPT miss over 40% of advisor points? [Missing: spikes.md]
 - Will IE maintain it? [Missing: ERRC.md]

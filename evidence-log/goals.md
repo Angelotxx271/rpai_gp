@@ -6,7 +6,7 @@ Enable final-year IE students to realise when their TFG stops fulfilling its req
 ## Current Sprint Goal
 Enable final-year IE students (starting with Data and Business Analytics Full Proposals) to realise when their TFG stops fulfilling its requirements or scope before deliverable meetings — testing whether TFGPT coexists alongside their own AI strongly enough that they complete checks in TFGPT and revise their work because of cited flags.
 
-Status (2026-11-26): updated per Angelotxx271 to align the Sprint Goal directly with the Product Goal and the 2026-11-24 riskiest assumption (`students' own AI and TFGPT will coexist`, `assumptions.md`). Validated via the Phase 1 `coexist` user-testing rounds (`specs/roadmap.md`, `evidence-log/user-feedback.md`).
+Status (2026-11-30): Round 2 `coexist` classroom test (`evidence-log/user-feedback.md`, 10 final-year BDBA students on a local Docker Phase 1 build due to a Railway URL mix-up) passed right at the `6 of 10` threshold (`9/10` finished in TFGPT, `6/10` revised because of a flag, `7/10` stated reuse intention). Decision: **ITERATE** — narrow over-flagging and retest directly on the Railway production build (`specs/roadmap.md`, `evidence-log/decision-record.md`).
 
 ## Previous Sprint Goal (v0.1, 2026-09-21 to 2026-10-12)
 Learn whether final-year IE students actually do their TFG work in this tool instead of their AI of choice, strongly enough to guide the next decision.

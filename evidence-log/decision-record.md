@@ -1,6 +1,6 @@
 # Decision record
 
-**Status:** Team decision for Group Project I (2026-10-12), updated with the 2026-11-24 pivot to *coexist*; Group Presentation II decision (iterate / pivot / stop / invest) pending real-user tests and human spike scoring. Sources: experiment-card.md (decision rule and results), market-research.md section 7 (so-what), ERRC.md (falsifiable hypothesis and validation points)
+**Status:** Team decision for Group Project I (2026-10-12), updated with the 2026-11-24 pivot to *coexist* and the 2026-11-30 Round 2 user-test result (`6 of 10` on a local Docker Phase 1 build); provisional Group Presentation II decision: **ITERATE (narrow & retest on Railway)**, with blind human spike counts and full `tfgpt_eval` run still pending. Sources: experiment-card.md, user-feedback.md, market-research.md section 7, ERRC.md
 
 ## Decision
 
@@ -19,7 +19,14 @@ Team decision on 2026-11-24; the reason was recorded on 2026-11-27. We had assum
 - Wizard-of-Oz: 3 of 10 opened their own AI. Two used it alongside the chat and one did every task in Claude (experiment-card.md; one 20-minute session)
 - Interviews: the only "yes" to switching was conditional, if the tool keeps her context (Participant 02), and students stick with the AI they already know (assumptions.md)
 
-So TFGPT no longer asks students to leave their own AI. It adds the check that their own AI does only if they set it up: the programme's documents preloaded and every flag cited (mission.md). The riskiest assumption is now "students' own AI and TFGPT will coexist" (assumptions.md), untested with a real tool. It is tested by the "coexist" validation in roadmap.md, whose pass rule is still to be agreed before the test. We took the complement branch in the table at the end of this file before falsifier 1 was tested in real use, so this is a team choice, not a test result
+So TFGPT no longer asks students to leave their own AI. It adds the check that their own AI does only if they set it up: the programme's documents preloaded and every flag cited (mission.md). The riskiest assumption is now "students' own AI and TFGPT will coexist" (assumptions.md). It was tested once on `2026-11-30` on a local Docker build of Phase 1 (after posting the `roadmap.md` pass rule to the team chat) and passed right at the threshold: **6 of 10** finished the check in TFGPT and changed something because of a flag (`evidence-log/user-feedback.md`, Round 2; repeated use over a real deliverable remains untested). We took the complement branch in the table at the end of this file on 2026-11-24 before falsifier 1 was tested in real use, so the pivot itself was a team choice, not a test result.
+
+## Group Presentation II provisional decision (2026-11-30)
+
+**ITERATE — narrow the check, harden edge cases, and retest on Railway production before pursuing an institutional pilot.**
+- **Why iterate (not stop or scale):** Round 2 met the 6-of-10 `coexist` bar on real BDBA students (`7 of 10` named a helpful flag and stated they would use it before their next advisor meeting), proving the core loop adds value alongside ChatGPT/Claude. At the same time, passing on a knife-edge (`6/10`), hitting 22 flags on one proposal, raising a false `"missing literature review"` flag on `"State of the art"`, hitting a credit/spending limit, and running on a local Docker build instead of Railway confirm the build is not ready to scale as-is.
+- **Immediate fixes landed (`2026-11-30`):** added scanned-PDF regression test (`tests/test_extract.py`) and `"State of the art"` heading-synonym validation case `V9` (`specs/2026-11-25-check-once/validation.md`).
+- **Next gates:** record blind human spike counts (`adriFCM`, `kristgiuff05`), narrow `advisor/prompts/check.md` if >40% miss rate holds, run full `tfgpt_eval`, and retest `coexist` on Railway production (`https://web-production-6bb30ece.up.railway.app`).
 
 The "instead of" wording stays in ERRC.md, opportunity.md, press-release.md, market-research.md, goals.md and experiment-card.md as history
 
