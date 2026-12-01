@@ -17,7 +17,7 @@ Version 0.1, 2026-11-25. Written before implementation. Data: synthetic proposal
 | V5 | Failure | No earlier check | Asked to run a first check | Advisor answers 409; 0 run records | S5 |
 
 ## Definition of Done
-- [ ] Every scenario passes its named case; results are recorded *(offline V1–V5 passing across 82 tests; scored `tfgpt_eval --rechecks` run pending team pass threshold)*
+- [ ] Every scenario passes its named case; results are recorded *(offline V1–V5 passing across 83 tests; scored `tfgpt_eval --rechecks` run pending team pass threshold)*
 - [x] Evidence links in `requirements.md` still hold
 - [ ] Human review: Angelotxx271 reads 3 live re-checks
 - [x] Privacy and security: no secrets or real personal data in the repository (`evidence-log/security-audit.md`, 0 leaks, 0 open CodeQL alerts)
