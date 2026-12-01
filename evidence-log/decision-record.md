@@ -1,6 +1,6 @@
 # Decision record
 
-**Status:** Team decision for Group Project I (2026-10-12), updated with the 2026-11-24 pivot to *coexist* and the 2026-11-30 Round 2 user-test result (`6 of 10` on a local Docker Phase 1 build); provisional Group Presentation II decision: **ITERATE (narrow & retest on Railway)**, with blind human spike counts and full `tfgpt_eval` run still pending. Sources: experiment-card.md, user-feedback.md, market-research.md section 7, ERRC.md
+**Status:** Team decision for Group Project I (2026-10-12), updated with the 2026-11-24 pivot to *coexist*, the 2026-11-30 Round 2 student test (`6 of 10` on a local Docker Phase 1 build), and the 2026-11-30 Test 2 advisor mock-up (`2 of 3`, threshold locked `2026-12-01`); provisional Group Presentation II decision: **ITERATE (narrow & retest on Railway)**, with advisor-spike human scoring incomplete (one-scorer deviation; trial-only) and full `tfgpt_eval` run still pending. Sources: experiment-card.md, user-feedback.md, market-research.md section 7, ERRC.md
 
 ## Decision
 
@@ -26,7 +26,7 @@ So TFGPT no longer asks students to leave their own AI. It adds the check that t
 **ITERATE — narrow the check, harden edge cases, and retest on Railway production before pursuing an institutional pilot.**
 - **Why iterate (not stop or scale):** Round 2 met the 6-of-10 `coexist` bar on real BDBA students (`7 of 10` named a helpful flag and stated they would use it before their next advisor meeting), proving the core loop adds value alongside ChatGPT/Claude. At the same time, passing on a knife-edge (`6/10`), hitting 22 flags on one proposal, raising a false `"missing literature review"` flag on `"State of the art"`, hitting a credit/spending limit, and running on a local Docker build instead of Railway confirm the build is not ready to scale as-is.
 - **Immediate fixes landed (`2026-11-30`):** added scanned-PDF regression test (`tests/test_extract.py`) and `"State of the art"` heading-synonym validation case `V9` (`specs/2026-11-25-check-once/validation.md`).
-- **Next gates:** record the blind human spike counts (`adriFCM` scored alone and returned the sheets on 2026-12-01; see the deviation in spikes.md), narrow `advisor/prompts/check.md` if >40% miss rate holds, run full `tfgpt_eval`, and retest `coexist` on Railway production (`https://web-production-6bb30ece.up.railway.app`).
+- **Next gates:** recover the missing `sheet-v2.csv` export and run `spike.py agree --one` on the spike PC (single-scorer trial only, not the headline; see deviation in `spikes.md`), narrow `advisor/prompts/check.md` if >40% miss rate holds, run full `tfgpt_eval`, and retest `coexist` on Railway production (`https://web-production-6bb30ece.up.railway.app`).
 
 The "instead of" wording stays in ERRC.md, opportunity.md, press-release.md, market-research.md, goals.md and experiment-card.md as history
 
@@ -48,19 +48,19 @@ Two team members checked their own TFG proposals two ways, judged by their own a
 | Threshold | The stand-in misses at most 40% of what advisors flag, pooled over at least 15 advisor points (spikes.md rules), and advisors' corrections after using it are mostly minor |
 | Stop condition | The stand-in misses more than 40% of what advisors flag (falsifier 3): narrow the check, per the table below |
 | First run | The advisor comparison, protocol v2 in spikes.md: one team member's proposal across three rounds of written supervisor comments, accepted on 2026-11-24 before any run |
-| By | Friday 27 November 2026 (set by the owner on 2026-11-24; target passed with judge first pass recorded and human blind counts still pending). The first proposed date, Friday 23 October 2026, passed with no result recorded |
+| By | Friday 27 November 2026 (set by the owner on 2026-11-24; target passed with judge first pass recorded, `adriFCM` scoring alone as a protocol v2 deviation, `sheet-v1.csv`/`sheet-v3.csv` received on 2026-12-01, and `sheet-v2.csv` missing due to a duplicate export — trial counts uncomputed). The first proposed date, Friday 23 October 2026, passed with no result recorded |
 
-**2. Test the advisor-facing side, which has not been tested yet**
+**2. Test the advisor-facing side (run 2026-11-30; passed at locked 2-of-3 threshold)**
 
 | Field | Content |
 |---|---|
 | Question | Would advisors use a view of their students' TFGPT flags and progress? (the supervisor view ERRC.md set aside; ai-persona-04) |
-| Test | Proposed: show two or three advisors the clickable mock-up (`prototype/advisor-view-mockup.html`, fictional cohort data, flags-only privacy view), and ask whether they would use it and what would make them refuse |
+| Test | Show two or three advisors the mock-up (`prototype/advisor-view-mockup.html`, fictional cohort data, flags-only privacy view), and ask whether they would use it and what would make them refuse *(shown without click-through; written answers collected on 2026-11-30)* |
 | Owner | adriFCM, named on 2026-11-23 |
-| Status | Run on 2026-11-30: passed at the threshold, 2 of 3 advisors would use it, with conditions; none objected to a flags-only view. All three asked for error rates on real proposals first (user-feedback.md, Round 3) |
-| Threshold | Proposed: at least 2 of 3 advisors say they would use it |
-| Stop condition | Proposed: no advisor would use it, or they object to students' work being visible to them |
-| By | Friday 27 November 2026 (set by Angelotxx271 on 2026-11-24; target passed with mock-up ready and advisor interviews still pending) |
+| Status | Run on 2026-11-30: passed at the locked threshold, 2 of 3 advisors would use it, with conditions; Advisor C counted as "No" (confirmed by Angelotxx271 on 2026-12-01); none objected to a flags-only view. All three asked for error rates on real proposals first (user-feedback.md, Round 3) |
+| Threshold | Locked (confirmed by Angelotxx271 on 2026-12-01; previously marked "Proposed"): at least 2 of 3 advisors say they would use it |
+| Stop condition | Locked (confirmed by Angelotxx271 on 2026-12-01; previously marked "Proposed"): no advisor would use it, or they object to students' work being visible to them |
+| By | Friday 27 November 2026 (set by Angelotxx271 on 2026-11-24; target passed, completed on 2026-11-30 — see Status above) |
 
 **Still open:** the head-to-head against a student who pastes everything into a general AI (ERRC.md falsifier 4). In the field comparison the usual route had only part of the documents and no instructions, so falsifier 4 is untested; the protocol for it is in spikes.md
 
@@ -72,7 +72,7 @@ Two team members checked their own TFG proposals two ways, judged by their own a
 |---|---|---|
 | Students find out about drift at the meeting and redo the work | interview-evidence.md 01, one Computer Science graduate about his classmates | REPORTED, second-hand; no count of how often it happens |
 | Students will do the check in a tool like this instead of their own AI | experiment-card.md: 6 of 10 in one 20-minute session, exactly the bar | OBSERVED once; evidence strength MEDIUM |
-| Advisors with many TFGs lack time for each student | interview-evidence.md 05: about 10 TFGs, a few minutes per student, almost two weeks to a first reply (relayed by students); 06 is a contrast case with 2 TFGs | REPORTED, relayed by a team member; no advisor has been asked about TFGPT itself |
+| Advisors with many TFGs lack time for each student | interview-evidence.md 05: about 10 TFGs, a few minutes per student, almost two weeks to a first reply (relayed by students); 06 is a contrast case with 2 TFGs | REPORTED, relayed by a team member (at GP I on 2026-10-12 no advisor had been asked about TFGPT; updated 2026-11-30 via Test 2: 2 of 3 advisors would use a flags-only view with conditions — user-feedback.md, Round 3) |
 | A preloaded setup catches what advisors flag | spikes.md field comparison: the stand-in flagged all 9 of one advisor's points, and that proposal, revised with it, came back with only small fixes. The second advisor's 17 comments are being scored against the stand-in in protocol v2 | OBSERVED by the team on its own work, n = 1 proposal for the catch rate; feasibility, not demand |
 | IE already provides AI to everyone | market-sources.md #1, #3, #181 (ChatGPT licences for all students, faculty and staff) | SUPPORTED; who pays is not stated, and whether IE would fund this tool is untested. The same licences are also the strongest argument against: if ChatGPT gives the same flags for the same effort, IE has no reason to fund a second tool (falsifier 4) |
 

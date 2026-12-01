@@ -1,7 +1,7 @@
 # Cost Benchmark
 
-**Version:** 1.1, 2026-11-30 *(expanded from v0.1 drafted in PR #38)*  
-**Status:** Measured for the advisor spike (173 runs) and Phase 1 smoke run; full Phase 1 `tfgpt_eval` run and human-scored quality headline still pending (original 2026-11-27 target passed).  
+**Version:** 1.2, 2026-12-01 *(expanded from v0.1 drafted in PR #38)*  
+**Status:** Measured for the advisor spike (173 runs) and Phase 1 smoke run; full Phase 1 `tfgpt_eval` run still pending, and advisor-spike human scoring is incomplete (`adriFCM` scored alone as a protocol v2 deviation; `sheet-v1.csv`/`v3.csv` returned 2026-12-01, `sheet-v2.csv` duplicated on export; single-scorer counts stay trial-only per `evidence-log/spikes.md`).  
 **Purpose:** Evidence record for Sessions 26–27 and `downloads/final-project-guide.md` (§§1, 3, 5) separating **development cost**, **AI running cost**, and **operations/hosting = full delivery cost per successful task**, including a production **AWS Spain (`eu-south-2`)** scaling plan for 100 / 1,000 / 2,000 students.
 
 ---
@@ -82,7 +82,7 @@ All figures below are **measured** from `runs-public.csv` (two turns combined pe
 
 ## 5. Cost per Successful Task vs. Quality (Provisional — Judge First Pass)
 
-*Headline quality counts await the blind human counts: `adriFCM` scored alone and returned the sheets on 2026-12-01; counts not recorded yet (one scorer, a deviation in `evidence-log/spikes.md`). Do not lock the default engine until human counts land.*
+*Headline quality counts remain provisional (AI judge first pass): `adriFCM` scored alone (`sheet-v1.csv`/`v3.csv` returned on 2026-12-01; `sheet-v2.csv` duplicated on export; single-scorer counts stay a trial, not the headline, per `evidence-log/spikes.md`). Do not lock the default engine until verified human counts land.*
 
 | Engine (C2 stand-in) | Mean AI \$/attempt | With 1.25× retry/fallback margin | Pooled caught (first pass) | Miss rate | Wrong flags/review | Status |
 |---|---:|---:|---:|---:|---:|---|
@@ -161,7 +161,7 @@ Matching TFGPT's exact 3-service + PostgreSQL architecture on **AWS `eu-south-2`
 
 ## 9. Assumptions, Caveats & What Is Still Unmeasured
 
-- **Provisional quality link:** Cost-per-caught-point is provisional until the blind human counts (`adriFCM` alone, sheets returned on 2026-12-01) and the full `tfgpt_eval` run (`--repeats 3 --held-out --questions --rechecks`) complete.
+- **Provisional quality link:** Cost-per-caught-point is provisional until verified blind human counts (`adriFCM` scored alone, `sheet-v1.csv`/`v3.csv` returned on 2026-12-01, `sheet-v2.csv` duplicated on export; single-scorer counts kept as trial-only per `evidence-log/spikes.md`) and the full `tfgpt_eval` run (`--repeats 3 --held-out --questions --rechecks`) complete.
 - **Provider price drift:** `mistral-large-4` (\$0.70/\$2.10) was listed as a half-price preview; re-verify prices before locking `engines.json`.
 - **Re-check & Ask token counts:** Currently estimated from prompt sizes and the synthetic smoke run; Round 2 user testing (`2026-11-30`) ran on a torn-down local Docker build (URL mix-up), so replace estimates with measured means once `tfgpt_eval` runs on the full set and live Railway cohort runs accumulate in `harness.runs`.
 - **AWS `eu-south-2` rates:** Based on standard public `eu-south-2` On-Demand list rates (Nov 2026); actual enterprise IE AWS discounts (EDP / academic credits) would lower hosting costs further.

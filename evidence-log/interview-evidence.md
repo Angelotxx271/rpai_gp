@@ -90,3 +90,8 @@ Real-user evidence gathered outside AI sessions. Each entry says who it came fro
 ### What the team member reports about him (first-hand)
 - He supervises 2 TFGs and teaches only an occasional class. The team member's reading is that this lets him devote most of his time to his students
 - Long conversations, a lot of help, and communication that has been flawless so far
+
+## 07 · Advisor mock-up reactions (Test 2, 2026-11-30)
+
+- **Summary & full record:** Three TFG advisors (2 CS, 1 BDBA; labelled `R3-A`, `R3-B`, `R3-C` — separate label sequence from `Advisor A` and `Advisor B` in entries 05–06 above, though 2 of the 3 had spoken with the team previously) reviewed `prototype/advisor-view-mockup.html` (flags-only privacy view, fictional data, without click-through) and answered its three questions in writing (`evidence-log/user-feedback.md`, Round 3).
+- **Result:** Passed at the locked 2-of-3 threshold (`evidence-log/decision-record.md`, confirmed `2026-12-01`): 2 of 3 would use a flags-only view with conditions, `R3-C` counted as `"No"`, none objected to flags-only visibility, and all three requested error rates on real proposals plus no chat logs or automatic usage metrics.
