@@ -1,6 +1,6 @@
 # User feedback
 
-Two prototype-testing rounds with real people. Round 1 tested a simulated chat; Round 2 tested a local Docker build of the Phase 1 product. No real names are recorded, and no student's proposal text is in this repository.
+Three prototype-testing rounds with real people. Round 1 tested a simulated chat; Round 2 tested a local Docker build of the Phase 1 product; Round 3 asked three TFG advisors about the advisor-view mock-up. No real names are recorded, and no student's proposal text is in this repository.
 
 ## Round 1: Wizard-of-Oz pilot (last week of September 2026; recorded 2026-10-11)
 - **Participants & fit:** 10 final-year IE classmates doing their TFG: 5 BCSAI, 2 BBA, 2 BDBA, 1 BAM (`evidence-log/experiment-card.md`, `evidence-log/recruitment.md`). Counted as target users under the then-current broad final-year IE profile (`evidence-log/opportunity.md`), with two caveats: 3 of 10 had not yet started their TFG, and only 2 of 10 match the later Phase 1 BDBA-only scope.
@@ -59,3 +59,39 @@ One student received 22 flags, several on parts already approved, and ran out of
 - **Unrecorded sub-feature & per-participant detail:** observer notes did not record per-student rows (P1–P10), separate completion counts for `check-again` or `ask-the-documents`, or the exact overlap between the 9-of-10 completion count and the scanned-PDF / spending-limit failures (and whether the ChatGPT flag-comparison student was among the 6 of 10).
 - **Pre-student gates bypassed due to deadline:** Round 2 ran ahead of the planned narrowing check (`specs/roadmap.md`) and `Angelotxx271`'s 5-output live Railway review (`specs/2026-11-25-check-once/validation.md`), which explains why the predicted 22-flag over-flagging appeared live.
 - **Knife-edge threshold & stated intentions:** 6 of 10 passed right on the line (one student fewer fails); `"Would use it"` answers are stated intentions from one 35-minute classroom session with classmates, not repeated use over a real deliverable (`evidence-log/ERRC.md` falsifier 1); single degree (BDBA) only.
+
+## Round 3: advisor-view mock-up, Test 2 (2026-11-30)
+- **Participants:** 3 TFG advisors, 2 from Computer Science and 1 from BDBA. Advisors often supervise students from both degrees. Recorded here as A (CS), B (BDBA) and C (CS)
+- **Method:** each advisor saw the mock-up (`prototype/advisor-view-mockup.html`, fictional cohort data, flags only) but didn't click through it, then answered its three questions in writing: usefulness before a 15-minute meeting, what would make them refuse it, and how much of the student's AI use they want to see. Sent and collected by `adriFCM`, transcribed on 2026-12-01
+- **Threshold, written before the interviews:** `evidence-log/decision-record.md` Test 2 (marked "Proposed"): at least 2 of 3 advisors say they would use it. Stop condition: no advisor would use it, or they object to students' work being visible to them
+- **Result: passed at the threshold, 2 of 3** `[Evidence-supported, written answers, stated intentions]`. Counted by the team on 2026-12-01. The stop condition was not met: none objected to a flags-only view
+
+| Advisor | Would use the view? | In their words |
+|---|---|---|
+| A (CS) | Yes, with conditions | Would still read the draft, but "glance at it for two minutes" to skip formatting, word count, missing sections and the timeline. The resolved flags matter more than the open ones |
+| B (BDBA) | Yes, with conditions | Would look at the flags first "the way I'd look at a linter report before a code review": not to trust it, but to know where to look. Would ignore it if it looked like it covered design, data or scope |
+| C (CS) | No | Would open it "once or twice" to see whether the flags match what they'd say, then "mostly stop looking". What saves them time is students asking the guidelines between meetings (the ask-the-documents feature) |
+
+All three said they would still read the draft and would need to see it in use.
+
+**What all three asked for**
+- **Error rates on real proposals:** missed flags and wrong flags, compared with what supervisors actually corrected. A verified quote and a real guideline section prove the citation exists, not that the flag is right
+- **No chats, no automatic usage metrics:** students would move to another AI and game the numbers. All three accept a short, optional, student-written note on how they used AI, ideally the same as the AI-use declaration, and never used in grading
+
+**Raised by one or two**
+- Say clearly that it checks guideline compliance, not quality or feasibility: a clean flag list isn't a good proposal (A, C)
+- No rewritten text, even as "suggested fixes" (A, B)
+- Show the guideline version on each flag, and name who at IE keeps the guidelines up to date (A, B)
+- A one-page data sheet: what is stored, for how long, where it runs, and who answers if something leaks (B)
+- Ask-the-documents must hand scope and method questions to the supervisor, and a log of those hand-offs, without student content, would let them check the boundary (C)
+
+**What it could change (AI-proposed; the team decides)**
+- The blind human counts from the advisor spike are the first step towards the error rate all three asked for
+- Keep the advisor view flags-only, add a guideline version to each flag, and state "compliance, not quality" in the student view
+- A data and maintenance sheet before recommending it to advisors
+
+**Limitations**
+- Three advisors, written answers, one round. "Would use it" is a stated intention
+- They saw the mock-up but didn't use it, and its data is fictional
+- All three had heard about TFGPT before, and 2 of 3 had already talked with the team, so the answers may be friendlier than a cold sample
+- It passed exactly at the threshold: one advisor fewer and it would have failed
