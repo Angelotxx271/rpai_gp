@@ -423,6 +423,69 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 .qgrid.q10 .q b{font-size:20px;margin-bottom:4px}
 .qgrid.q10 .q p{font-size:19px;line-height:1.42}
 
+/* Backup H · Deployment Roadmap */
+.road4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:26px;align-items:stretch}
+.rphase{background:var(--paper);border-radius:10px;padding:20px 22px 22px;border-top:5px solid var(--ink);display:flex;flex-direction:column}
+.rphase.hot{border-top-color:var(--red)}
+.rphase.darkp{background:var(--ink);color:var(--paper);border-top-color:var(--salmon)}
+.rphase .when{font-weight:700;font-size:17px;letter-spacing:.04em;text-transform:uppercase;color:var(--red)}
+.rphase.darkp .when{color:var(--salmon)}
+.rphase h3{font-family:var(--serif);font-optical-sizing:none;font-size:28px;line-height:1.18;margin:6px 0 12px}
+.rphase ul{margin:0;padding:0 0 0 19px;display:flex;flex-direction:column;gap:8px;font-size:19px;line-height:1.42;color:var(--body2)}
+.rphase.darkp ul{color:var(--muted-dark)}
+.rphase ul li::marker{color:var(--red)}
+.rphase.darkp ul li::marker{color:var(--salmon)}
+.rphase ul b{color:var(--ink)}
+.rphase.darkp ul b{color:var(--paper)}
+.rgates{margin-top:18px;background:var(--paper);border-left:5px solid var(--red);border-radius:8px;padding:15px 22px;font-size:20px;line-height:1.48}
+.rgates b{color:var(--red)}
+
+/* Backup I · TAM / SAM / SOM */
+.tss-wrap{display:grid;grid-template-columns:1fr 560px;gap:36px;margin-top:24px;align-items:start}
+.tss-cards{display:flex;flex-direction:column;gap:15px}
+.tss-card{background:var(--paper);border-radius:10px;padding:18px 24px 20px;display:grid;grid-template-columns:130px 1fr 220px;gap:20px;align-items:center;border-left:6px solid var(--ink)}
+.tss-card.sam{border-left-color:var(--blue)}
+.tss-card.som{border-left-color:var(--red);background:var(--ink);color:var(--paper)}
+.tss-tag{font-family:var(--serif);font-optical-sizing:none;font-weight:700;font-size:44px;line-height:1}
+.tss-card.sam .tss-tag{color:var(--blue)}
+.tss-card.som .tss-tag{color:var(--salmon)}
+.tss-desc > b{display:block;font-size:21px;margin-bottom:4px}
+.tss-desc p{font-size:19px;line-height:1.4;color:var(--body2)}
+.tss-desc p b{color:var(--ink)}
+.tss-card.som .tss-desc p{color:var(--muted-dark)}
+.tss-card.som .tss-desc p b{color:var(--paper)}
+.tss-val{text-align:right}
+.tss-val .money{display:block;font-family:var(--serif);font-optical-sizing:none;font-weight:700;font-size:38px;line-height:1.05}
+.tss-val small{display:block;font-size:17px;color:var(--muted);margin-top:4px}
+.tss-card.som .tss-val small{color:var(--muted-dark)}
+.tss-side{background:var(--paper);border-radius:10px;padding:22px 26px 24px;display:flex;flex-direction:column;gap:14px}
+.tss-side h3{font-family:var(--serif);font-optical-sizing:none;font-size:28px;margin:0;line-height:1.2}
+.tss-side ul{margin:0;padding:0 0 0 20px;display:flex;flex-direction:column;gap:10px;font-size:19px;line-height:1.45;color:var(--body2)}
+.tss-side li::marker{color:var(--red)}
+.tss-side b{color:var(--ink)}
+.tss-note{background:var(--red-tint);border-radius:8px;padding:13px 16px;font-size:18px;line-height:1.45;color:var(--ink)}
+
+/* Backup J · IE Investment */
+.inv-grid{display:grid;grid-template-columns:1030px 1fr;gap:30px;margin-top:22px;align-items:start}
+.inv-cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.inv-card{background:var(--paper);border-radius:10px;padding:20px 24px 22px;border-top:5px solid var(--ink)}
+.inv-card.campus{border-top-color:var(--red)}
+.inv-card .price{font-family:var(--serif);font-optical-sizing:none;font-weight:700;font-size:56px;line-height:1;margin:8px 0 4px}
+.inv-card .price small{font-family:var(--sans);font-size:20px;font-weight:400;color:var(--muted);margin-left:6px}
+.inv-card .inv-sub{font-size:19px;color:var(--body2);margin:6px 0 16px}
+.inv-tbl{width:100%;border-collapse:collapse;font-size:18px;line-height:1.38}
+.inv-tbl td{padding:7px 0;border-top:1px solid var(--line)}
+.inv-tbl td:last-child{text-align:right;font-weight:600;white-space:nowrap}
+.inv-tbl tr.tot td{border-top:2px solid var(--ink);font-weight:700;padding-top:9px}
+.inv-tbl tr.marg td{border-top:0;color:#15803d;font-weight:700;padding-top:3px}
+.inv-commit{background:var(--ink);color:var(--paper);border-radius:10px;padding:22px 26px 24px;display:flex;flex-direction:column;gap:12px}
+.inv-commit .label{color:var(--salmon)}
+.inv-commit ul{margin:0;padding:0 0 0 20px;display:flex;flex-direction:column;gap:10px;font-size:19px;line-height:1.45;color:var(--muted-dark)}
+.inv-commit li::marker{color:var(--salmon)}
+.inv-commit b{color:var(--paper)}
+.inv-sunk{background:var(--ink2);border-left:4px solid var(--salmon);border-radius:6px;padding:12px 15px;font-size:18px;line-height:1.42;color:var(--muted-dark);margin-top:4px}
+.inv-sunk b{color:var(--paper)}
+
 </style>
 </head>
 <body>
@@ -945,11 +1008,161 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
   <footer><span>Whoever owns the slide takes the question · answers stay inside the evidence</span><span class="pg">Backup G</span></footer>
 </section>
 
+<!-- Backup H · Deployment & IE Rollout Roadmap -->
+<section class="slide mist" aria-label="Backup H: deployment roadmap to 2027-28 pilot">
+  <p class="kicker">Backup · deployment roadmap <span class="chip c-assume" style="margin-left:8px;vertical-align:1px">Proposed plan</span></p>
+  <h2 class="title">From IE talks next week to a 2027/28 pilot</h2>
+  <div class="road4">
+    <div class="rphase hot">
+      <span class="when">Dec 2026 · Next week</span>
+      <h3>IE alignment &amp; narrow</h3>
+      <ul>
+        <li>Meet <b>BDBA Capstone Director</b> &amp; SST leadership with Round 2 (6/10) + Test 2 (2/3) evidence</li>
+        <li>Share the <b>1-page data &amp; maintenance sheet</b> advisors asked for</li>
+        <li>Narrow <code>check.md</code>, recover V2 blind scoring &amp; run full <code>tfgpt_eval</code></li>
+      </ul>
+    </div>
+    <div class="rphase">
+      <span class="when">Spring 2027 · Next semester</span>
+      <h3>Live check on real cohorts</h3>
+      <ul>
+        <li>Pre-funded live retest with <b>1–2 volunteer classes</b> (interim &amp; final deliverables)</li>
+        <li>Measure real <b>Postgres telemetry</b>: solved flags, dismissal rate ≤ 25%, latency, actual $/student</li>
+        <li>Publish verified <b>miss &amp; wrong-flag rates</b> so advisors can judge trust</li>
+      </ul>
+    </div>
+    <div class="rphase">
+      <span class="when">Summer 2027 · Prep</span>
+      <h3>Hardening &amp; 27/28 packs</h3>
+      <ul>
+        <li>Migrate to <b>AWS Spain (<code>eu-south-2</code>)</b> for EU data residency &amp; Multi-AZ reliability</li>
+        <li>Load verified <b>2027/28 packs</b> (BDBA + 1–2 SST degrees) with version stamps on every flag</li>
+        <li>Add optional <b>flags-only advisor view</b> (Test 2) only if miss rate ≤ 40%</li>
+      </ul>
+    </div>
+    <div class="rphase darkp">
+      <span class="when">Sep 2027 – Jun 2028</span>
+      <h3>Official 27/28 IE pilot</h3>
+      <ul>
+        <li>Launch with <b>100–300 final-year students</b> across Proposal, Interim &amp; Final milestones</li>
+        <li>Evaluate <b>Phase 2</b> draft persistence (with IE privacy clearance) &amp; <b>Phase 3</b> milestone checks</li>
+        <li><b>Scale gate (28/29):</b> expand to full ~1,000–1,350 IE final-year cohort</li>
+      </ul>
+    </div>
+  </div>
+  <div class="rgates">
+    <b>Go / No-Go gates before 2027/28 pilot:</b> (1) narrowed check misses <b>≤ 40%</b> of advisor points on ground truth; (2) Spring 2027 live retest clears <b>≥ 60%</b> actionable check rate across real revisions; (3) IE commits a <b>named guideline owner</b> and data/privacy sign-off (Falsifier 2).
+  </div>
+  <footer><span>Proposed rollout timeline (uncommitted until IE talks begin) · specs/roadmap.md · decision-record.md · ERRC.md</span><span class="pg">Backup H</span></footer>
+</section>
+
+<!-- Backup I · TAM / SAM / SOM -->
+<section class="slide mist" aria-label="Backup I: TAM SAM SOM market sizing">
+  <p class="kicker">Backup · market sizing (TAM / SAM / SOM)</p>
+  <h2 class="title">Start with 100–300 IE seats, prove campus-wide</h2>
+  <div class="tss-wrap">
+    <div class="tss-cards">
+      <div class="tss-card">
+        <span class="tss-tag">TAM</span>
+        <div class="tss-desc">
+          <b>Spain bachelor final-year students <span class="chip c-known" style="margin-left:6px">Known</span></b>
+          <p><b>215,365</b> grads/yr (Ministry SIIU 2024–25). Private universities = 21.1% (~45,400 grads ≈ €818k/yr). Excludes Master capstones &amp; abroad.</p>
+        </div>
+        <div class="tss-val">
+          <span class="money">~€3.88M</span>
+          <small>at €18/student/yr (hyp.)</small>
+        </div>
+      </div>
+      <div class="tss-card sam">
+        <span class="tss-tag">SAM</span>
+        <div class="tss-desc">
+          <b>IE University final-year bachelor cohort <span class="chip c-known" style="margin-left:6px">Known</span></b>
+          <p><b>1,000–1,351</b> final-year students/yr (1,351 SIIU; 1,334 Class of 2025; up to 1,950 as 2,500+ entrants graduate). Campus tier modeled at 1,000 seats.</p>
+        </div>
+        <div class="tss-val">
+          <span class="money">€18k–24.3k</span>
+          <small>campus licence / yr (hyp.)</small>
+        </div>
+      </div>
+      <div class="tss-card som">
+        <span class="tss-tag">SOM</span>
+        <div class="tss-desc">
+          <b>2027/28 official pilot (IE SST) <span class="chip c-assume" style="margin-left:6px">Proposed</span></b>
+          <p><b>100–300</b> final-year students (BDBA 100-seat pilot pack, expanding to CS/BCSAI). Aligns with Fermi active-user base (~270/yr; range 65–650).</p>
+        </div>
+        <div class="tss-val">
+          <span class="money">€2.5k–6k</span>
+          <small>Year 1 pilot / yr (hyp.)</small>
+        </div>
+      </div>
+    </div>
+    <aside class="tss-side">
+      <h3>Why IE first — and why scaling isn't free</h3>
+      <ul>
+        <li><b>IE is ~0.6% of Spain</b> by grads, but one institutional deal covers all final-year seats without convincing students to pay for a second AI.</li>
+        <li><b>Real expansion cost:</b> every new university or degree requires collecting, verifying, and updating its own TFG guidelines each year.</li>
+        <li><b>Fermi reality check:</b> even inside IE, our base estimate is <b>~270 active users/yr</b> (65–650), which keeps AI token spend well below the 1,000-seat worst case.</li>
+      </ul>
+      <div class="tss-note">
+        <b>Honesty boundary:</b> headcounts are <b>Known</b> (SIIU 2024–25); every € figure is a <b>Hypothesis</b> — no university buyer has reacted to a price yet.
+      </div>
+    </aside>
+  </div>
+  <footer><span>Source: evidence-log/market-research.md §1 (market-sources.md #142–157) · evidence-log/pricing-and-metrics.md</span><span class="pg">Backup I</span></footer>
+</section>
+
+<!-- Backup J · IE Investment & Unit Economics -->
+<section class="slide mist" aria-label="Backup J: IE institutional investment breakdown">
+  <p class="kicker">Backup · IE investment &amp; pilot budget <span class="chip c-hyp" style="margin-left:8px;vertical-align:1px">Measured costs · Hypothesis price</span></p>
+  <h2 class="title">IE's investment: €2.5k pilot, €18k campus-wide</h2>
+  <div class="inv-grid">
+    <div class="inv-cards">
+      <div class="inv-card">
+        <p class="label">Option A · 2027/28 Pilot (100 seats)</p>
+        <p class="price">€2,500<small>/ yr (€25/student)</small></p>
+        <p class="inv-sub">Single programme (e.g., BDBA) · full TFG year</p>
+        <table class="inv-tbl">
+          <tr><td>AI running cost (Sonnet 5.5, 1.25× retries)</td><td>~€244 / yr</td></tr>
+          <tr><td>AWS Spain (<code>eu-south-2</code> Single-AZ)</td><td>~€811 / yr</td></tr>
+          <tr><td>Guideline pack ops (~15–20 h @ €30/h)</td><td>~€450–600 / yr</td></tr>
+          <tr class="tot"><td>Delivery cost floor (est.)</td><td>~€1,505–1,655</td></tr>
+          <tr class="marg"><td>Pilot gross buffer / margin</td><td>~34–40%</td></tr>
+        </table>
+      </div>
+      <div class="inv-card campus">
+        <p class="label">Option B · Campus-wide (1,000 seats)</p>
+        <p class="price">€18,000<small>/ yr (€18/student)</small></p>
+        <p class="inv-sub">~0.07% of 1 yr IE undergrad tuition · Multi-AZ HA</p>
+        <table class="inv-tbl">
+          <tr><td>AI running cost (Sonnet 5.5, 1.25× retries)</td><td>~€2,435 / yr</td></tr>
+          <tr><td>AWS Spain (<code>eu-south-2</code> Multi-AZ HA)</td><td>~€2,356 / yr</td></tr>
+          <tr><td>Guideline maintenance (40 h/yr @ €30/h)</td><td>~€1,200 / yr</td></tr>
+          <tr class="tot"><td>Delivery cost floor (est., €6.00/student)</td><td>~€5,991 / yr</td></tr>
+          <tr class="marg"><td>Gross margin (Sonnet · Narrowed · Opus)</td><td>67% · 73% · 60%</td></tr>
+        </table>
+      </div>
+    </div>
+    <aside class="inv-commit">
+      <p class="label">What IE must commit beyond budget (Falsifier 2)</p>
+      <ul>
+        <li><b>Named guideline owner (~40 h/yr):</b> supplies clean 2027/28 syllabi, rubrics &amp; dates before each term.</li>
+        <li><b>Privacy &amp; AI-policy sign-off:</b> EU residency (AWS <code>eu-south-2</code>), 30-min upload purge, feedback-only status under IE rules.</li>
+        <li><b>Official rollout &amp; advisor trust:</b> Blackboard link + published Spring 2027 miss/wrong-flag rates.</li>
+        <li><b>Cost-down option:</b> IE AWS academic credits or self-hosted GPU cluster once an open model clears ≤ 40% miss rate (local Qwen missed 89%).</li>
+      </ul>
+      <div class="inv-sunk">
+        <b>Tracked separately (never in IE's price floor):</b> ~$47.28 measured dev API spend (173 spike runs + judge + smoke) + student build time.
+      </div>
+    </aside>
+  </div>
+  <footer><span>Source: prototype/cost-benchmark.md (1.08 USD/EUR; AWS eu-south-2 list rates) · evidence-log/pricing-and-metrics.md · ERRC.md</span><span class="pg">Backup J</span></footer>
+</section>
+
 </div>
 
 <nav class="nav" id="nav" aria-label="Slide navigation">
   <button type="button" id="prev" aria-label="Previous slide">‹</button>
-  <span id="count">1 / 20</span>
+  <span id="count">1 / 23</span>
   <button type="button" id="next" aria-label="Next slide">›</button>
   <button type="button" id="fs" aria-label="Full screen">⤢</button>
 </nav>
