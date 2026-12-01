@@ -82,7 +82,7 @@ All figures below are **measured** from `runs-public.csv` (two turns combined pe
 
 ## 5. Cost per Successful Task vs. Quality (Provisional — Judge First Pass)
 
-*Headline quality counts await blind human scoring by `adriFCM` and `kristgiuff05` (2026-11-27 target passed; still pending). Do not lock the default engine until human counts land.*
+*Headline quality counts await the blind human counts: `adriFCM` scored alone and returned the sheets on 2026-12-01; counts not recorded yet (one scorer, a deviation in `evidence-log/spikes.md`). Do not lock the default engine until human counts land.*
 
 | Engine (C2 stand-in) | Mean AI \$/attempt | With 1.25× retry/fallback margin | Pooled caught (first pass) | Miss rate | Wrong flags/review | Status |
 |---|---:|---:|---:|---:|---:|---|
@@ -161,7 +161,7 @@ Matching TFGPT's exact 3-service + PostgreSQL architecture on **AWS `eu-south-2`
 
 ## 9. Assumptions, Caveats & What Is Still Unmeasured
 
-- **Provisional quality link:** Cost-per-caught-point is provisional until blind human scoring (`adriFCM`, `kristgiuff05`, 2026-11-27 target passed) and the full `tfgpt_eval` run (`--repeats 3 --held-out --questions --rechecks`) complete.
+- **Provisional quality link:** Cost-per-caught-point is provisional until the blind human counts (`adriFCM` alone, sheets returned on 2026-12-01) and the full `tfgpt_eval` run (`--repeats 3 --held-out --questions --rechecks`) complete.
 - **Provider price drift:** `mistral-large-4` (\$0.70/\$2.10) was listed as a half-price preview; re-verify prices before locking `engines.json`.
 - **Re-check & Ask token counts:** Currently estimated from prompt sizes and the synthetic smoke run; Round 2 user testing (`2026-11-30`) ran on a torn-down local Docker build (URL mix-up), so replace estimates with measured means once `tfgpt_eval` runs on the full set and live Railway cohort runs accumulate in `harness.runs`.
 - **AWS `eu-south-2` rates:** Based on standard public `eu-south-2` On-Demand list rates (Nov 2026); actual enterprise IE AWS discounts (EDP / academic credits) would lower hosting costs further.

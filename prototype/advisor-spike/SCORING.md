@@ -1,6 +1,6 @@
 # Scoring guide for the advisor spike
 
-For the scorer (adriFCM) and the second checker (kristgiuff05), as named in `evidence-log/decision-record.md`. The rules come from protocol v2 in `evidence-log/spikes.md`. Your counts are the headline: the AI judge's counts are only a first pass that you check.
+For the scorer (adriFCM) and the second checker (kristgiuff05), as named in `evidence-log/decision-record.md`. In the end kristgiuff05 did not score and adriFCM scored alone: a deviation recorded in `evidence-log/spikes.md`. The rules come from protocol v2 in `evidence-log/spikes.md`. Your counts are the headline: the AI judge's counts are only a first pass that you check.
 
 ## What you get
 
@@ -33,4 +33,4 @@ Both of you score **the same reviews, in order from L01**, because only reviews 
 
 ## What happens next
 
-Angelotxx271 puts each person's CSVs in their own folder and runs `spike.py agree` on the two folders. It combines your two scores (a disagreement counts as not matched), then compares them with the judge, per engine too. If you and the judge disagree on more than 1 point in 5, only the reviews you scored are reported (`report --source human`). The counts, never the reviews, then go into spikes.md.
+Angelotxx271 puts each person's CSVs in their own folder and runs `spike.py agree` on the two folders. It combines your two scores (a disagreement counts as not matched), then compares them with the judge, per engine too. If you and the judge disagree on more than 1 point in 5, only the reviews you scored are reported (`report --source human`). The counts, never the reviews, then go into spikes.md. With one scorer, `spike.py agree --one` takes a single folder and labels the result a trial, not the headline.

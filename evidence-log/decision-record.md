@@ -26,7 +26,7 @@ So TFGPT no longer asks students to leave their own AI. It adds the check that t
 **ITERATE — narrow the check, harden edge cases, and retest on Railway production before pursuing an institutional pilot.**
 - **Why iterate (not stop or scale):** Round 2 met the 6-of-10 `coexist` bar on real BDBA students (`7 of 10` named a helpful flag and stated they would use it before their next advisor meeting), proving the core loop adds value alongside ChatGPT/Claude. At the same time, passing on a knife-edge (`6/10`), hitting 22 flags on one proposal, raising a false `"missing literature review"` flag on `"State of the art"`, hitting a credit/spending limit, and running on a local Docker build instead of Railway confirm the build is not ready to scale as-is.
 - **Immediate fixes landed (`2026-11-30`):** added scanned-PDF regression test (`tests/test_extract.py`) and `"State of the art"` heading-synonym validation case `V9` (`specs/2026-11-25-check-once/validation.md`).
-- **Next gates:** record blind human spike counts (`adriFCM`, `kristgiuff05`), narrow `advisor/prompts/check.md` if >40% miss rate holds, run full `tfgpt_eval`, and retest `coexist` on Railway production (`https://web-production-6bb30ece.up.railway.app`).
+- **Next gates:** record the blind human spike counts (`adriFCM` scored alone and returned the sheets on 2026-12-01; see the deviation in spikes.md), narrow `advisor/prompts/check.md` if >40% miss rate holds, run full `tfgpt_eval`, and retest `coexist` on Railway production (`https://web-production-6bb30ece.up.railway.app`).
 
 The "instead of" wording stays in ERRC.md, opportunity.md, press-release.md, market-research.md, goals.md and experiment-card.md as history
 
@@ -44,7 +44,7 @@ Two team members checked their own TFG proposals two ways, judged by their own a
 | Test | Volunteers run their current TFG work through the stand-in before sending it. Their advisor's corrections are compared with the stand-in's flags, and with the corrections they got before using it, as in the field comparison |
 | Owner | Angelotxx271 (GitHub handles, since the repo is public), accepted on 2026-11-23 |
 | Scorer | adriFCM, scoring blind as set in spikes.md |
-| Second checker | kristgiuff05, accepted on 2026-11-23. Repeats the matching blind, as set in spikes.md |
+| Second checker | kristgiuff05, accepted on 2026-11-23, then did not score. adriFCM scored alone, a deviation from protocol v2 (spikes.md) |
 | Threshold | The stand-in misses at most 40% of what advisors flag, pooled over at least 15 advisor points (spikes.md rules), and advisors' corrections after using it are mostly minor |
 | Stop condition | The stand-in misses more than 40% of what advisors flag (falsifier 3): narrow the check, per the table below |
 | First run | The advisor comparison, protocol v2 in spikes.md: one team member's proposal across three rounds of written supervisor comments, accepted on 2026-11-24 before any run |
@@ -57,7 +57,7 @@ Two team members checked their own TFG proposals two ways, judged by their own a
 | Question | Would advisors use a view of their students' TFGPT flags and progress? (the supervisor view ERRC.md set aside; ai-persona-04) |
 | Test | Proposed: show two or three advisors the clickable mock-up (`prototype/advisor-view-mockup.html`, fictional cohort data, flags-only privacy view), and ask whether they would use it and what would make them refuse |
 | Owner | adriFCM, named on 2026-11-23 |
-| Status | Mock-up ready (`prototype/advisor-view-mockup.html`, 2026-11-26); advisor interviews pending |
+| Status | Run on 2026-11-30: passed at the threshold, 2 of 3 advisors would use it, with conditions; none objected to a flags-only view. All three asked for error rates on real proposals first (user-feedback.md, Round 3) |
 | Threshold | Proposed: at least 2 of 3 advisors say they would use it |
 | Stop condition | Proposed: no advisor would use it, or they object to students' work being visible to them |
 | By | Friday 27 November 2026 (set by Angelotxx271 on 2026-11-24; target passed with mock-up ready and advisor interviews still pending) |

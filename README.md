@@ -25,7 +25,7 @@ Phase 1 (Data and Business Analytics · Full Proposal) implements one critical f
 | **Live Phase 1 Build (Railway)** | https://web-production-6bb30ece.up.railway.app (`/healthz` reports live commit) | Live (redeploy on `final` commit before deadline) |
 | **Group Presentation II Slides** | *Pending* | Not yet created |
 | **Offline Backup Demo** | [`prototype/backup-demo.html`](prototype/backup-demo.html) · [`prototype/tfgpt/scripts/demo_reset.py`](prototype/tfgpt/scripts/demo_reset.py) | Ready (self-contained replay + local SQLite seeder) |
-| **Test 2 Advisor Mock-Up** | [`prototype/advisor-view-mockup.html`](prototype/advisor-view-mockup.html) | Ready for `adriFCM` advisor interviews |
+| **Test 2 Advisor Mock-Up** | [`prototype/advisor-view-mockup.html`](prototype/advisor-view-mockup.html) | Shown to 3 advisors on 2026-11-30: 2 of 3 would use it ([`user-feedback.md`](evidence-log/user-feedback.md), Round 3) |
 | **Earlier prototypes (historical)** | Fake-door landing (`tfgpt-landing/`) · Wizard-of-Oz pilot (`tfgpt-pilot/`) · GP I slides (`group-project-1-presentation/`) | Preserved as record |
 
 ---
