@@ -23,7 +23,7 @@ Phase 1 (Data and Business Analytics · Full Proposal) implements one critical f
 | **Repository** | https://github.com/Angelotxx271/rpai_gp | Live (public) |
 | **`final` tag** | `final` *(due 30 Nov 2026, 23:59 Madrid)* | Pending final merge & deploy |
 | **Live Phase 1 Build (Railway)** | https://web-production-6bb30ece.up.railway.app (`/healthz` reports live commit) | Live (redeploy on `final` commit before deadline) |
-| **Group Presentation II Slides** | [`group-project-2-presentation/tfgpt-presentation-ii.html`](group-project-2-presentation/tfgpt-presentation-ii.html) | Ready (20-slide self-contained HTML deck: 12 main + Thank you + Backups A–G, interactive value curve & Fermi sliders) |
+| **Group Presentation II Slides** | [`group-project-2-presentation/tfgpt-presentation-ii.html`](group-project-2-presentation/tfgpt-presentation-ii.html) | Ready (23-slide self-contained HTML deck: 12 main + Thank you + Backups A–J, interactive value curve & Fermi sliders) |
 | **Offline Backup Demo** | [`prototype/backup-demo.html`](prototype/backup-demo.html) · [`prototype/tfgpt/scripts/demo_reset.py`](prototype/tfgpt/scripts/demo_reset.py) | Ready (self-contained replay + local SQLite seeder) |
 | **Test 2 Advisor Mock-Up** | [`prototype/advisor-view-mockup.html`](prototype/advisor-view-mockup.html) | Shown to 3 advisors on 2026-11-30: passed at locked 2-of-3 threshold (`2026-12-01`, Advisor C = `No`; [`user-feedback.md`](evidence-log/user-feedback.md), Round 3) |
 | **Earlier prototypes (historical)** | Fake-door landing (`tfgpt-landing/`) · Wizard-of-Oz pilot (`tfgpt-pilot/`) · GP I slides (`group-project-1-presentation/`) | Preserved as record |
@@ -132,7 +132,7 @@ rpai_gp/
 │   ├── prototype-v0.pdf               Historical Wizard-of-Oz kit
 │   └── prototype-v0-backup.png        Historical Wizard-of-Oz backup screenshot
 ├── group-project-1-presentation/      Group Project I slides (HTML) and script (13 Oct 2026 record)
-├── group-project-2-presentation/      Group Presentation II interactive HTML deck (20 slides + backups)
+├── group-project-2-presentation/      Group Presentation II interactive HTML deck (23 slides + backups A–J)
 ├── tfgpt-landing/                     Fake-door landing page and signup API (Railway)
 ├── tfgpt-pilot/                       Wizard-of-Oz pilot app (Railway)
 ├── venture-skeleton-v0.pptx           v0 Venture Skeleton (Session 5)
