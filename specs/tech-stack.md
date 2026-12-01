@@ -1,6 +1,6 @@
 # Tech stack
 
-Version 0.6, 2026-11-30. Status: Phase 1 built & live on Railway; team lock-in of final default engine and post-spike narrowing still pending. Decisions confirmed by Angelotxx271 (2026-11-26 & 2026-11-30): Phase 1 stack choices as built, daily caps (`10 checks`, `1.5M tokens/student/day`, `$15/day`), automatic Haiku compaction (`COMPACT_ENGINE=haiku`), syllabus privacy cleared for internal course prototype, OpenRouter/Mistral keys deferred until uploaded, IE University × `xenex.space` UI rework, and all 9 CodeQL alerts remediated.
+Version 0.7, 2026-12-01. Status: Phase 1 built & live on Railway; team lock-in of final default engine and post-spike narrowing still pending (advisor-spike human scoring incomplete: one-scorer deviation kept as trial-only per `evidence-log/spikes.md`). Decisions confirmed by Angelotxx271 (2026-11-26, 2026-11-30 & 2026-12-01): Phase 1 stack choices as built, daily caps (`10 checks`, `1.5M tokens/student/day`, `$15/day`), automatic Haiku compaction (`COMPACT_ENGINE=haiku`), syllabus privacy cleared for internal course prototype, OpenRouter/Mistral keys deferred until uploaded, IE University × `xenex.space` UI rework, all 9 CodeQL alerts remediated, Test 2 advisor threshold locked at `2 of 3` (Advisor C = `No`), and single-scorer spike counts kept as trial-only.
 
 ## First prototype
 A Data and Business Analytics student checks their TFG work against the rubric, sees whether they're on track with their topic and requirements, gets comments on their work, and can ask for general information about the stage they're in [Team decision]
@@ -74,7 +74,7 @@ eval:     experiments · assignments
 No real names beyond what the pilot already allowed; aliases in student-facing text
 
 ### What the advisor spike says so far (judge first pass; human counts pending)
-Source: spikes.md, Results protocol v2 (PR #31, #32; human blind scoring target 2026-11-27 passed, counts still pending)
+Source: spikes.md, Results protocol v2 (PR #31, #32; human blind scoring incomplete — `adriFCM` scored alone as a protocol v2 deviation, `sheet-v1.csv`/`v3.csv` returned 2026-12-01, `sheet-v2.csv` duplicated on export; single-scorer counts stay trial-only)
 - **Falsifier 3**: the stand-in (C2) on Claude Opus 5.5 missed 11 of 18 points (61%), above the 40% line → if the people agree, the check is narrowed before students try it. Narrowing, as decision-record.md defines it: restrict the check to what it flags reliably (guidelines, format, scope and deliverable rules first, the G-type points) instead of claiming to catch everything a supervisor would, say so plainly in the product, and re-test the narrowed check on the ground truth before students see it. Once the product is built, the loop repeats on the real thing: re-measure the miss rate with the eval CLI, narrow again if it still misses, and re-test that too [Angelotxx271, 2026-11-25]. So the check prompt is registry-narrowable per stage and section, and that is a build input, not a nice-to-have
 - **Over-flagging**: 11–36 flags on the approved version per review (16–36 on cloud models; 11–18 on local Qwen) → narrowing also cuts noise, which trust needs
 - **Cost and time**: a C2 check cost a median $0.52 on Opus ($0.37–0.72) and $0.39 on Sonnet ($0.29–0.49), took 150–265 seconds, about 103k tokens in over two turns (runs-public.csv) → async jobs, budget caps, and the pricing input for cost-benchmark.md
@@ -82,7 +82,7 @@ Source: spikes.md, Results protocol v2 (PR #31, #32; human blind scoring target 
 - Mistral API credits ran out mid-run; engines stay configured, off until refilled
 
 ### Build order once the team locks the choices
-1. Human counts (2026-11-27 target passed; still pending) decide narrow-or-not; the narrowed check prompt and the ground-truth set come from the spike
+1. Human counts (currently incomplete — `adriFCM` single-scorer trial deviation in `evidence-log/spikes.md`; judge first pass remains provisional) decide narrow-or-not; the narrowed check prompt and the ground-truth set come from the spike
 2. web + advisor + harness + Postgres on Railway: check → flags with citations; re-check → solved diff; stage answers; picker, experiments, run log; the A/B data then accumulates by itself
 3. Validation is roadmap.md's "coexist" test, unchanged
 
@@ -115,7 +115,7 @@ Source: spikes.md, Results protocol v2 (PR #31, #32; human blind scoring target 
 
 ## Blockers
 - Team review of this write-down and the three Phase 1 feature specs (`specs/2026-11-25-*/`). Owner: the team
-- Model choice (`DEFAULT_ENGINE`) waits for the protocol v2 human counts (scorer `adriFCM`, second checker `kristgiuff05`; 2026-11-27 target passed, still pending)
+- Model choice (`DEFAULT_ENGINE`) waits for verified protocol v2 human counts (`kristgiuff05` did not score; `adriFCM` scored alone and returned `sheet-v1.csv`/`v3.csv` on 2026-12-01 while `sheet-v2.csv` was duplicated on export — single-scorer counts stay trial-only per `evidence-log/spikes.md`)
 - Resolved (2026-11-26, Angelotxx271): syllabus external-AI check is treated as cleared for this internal university course prototype (institutional clearance stays part of Falsifier 2 before any real IE rollout). Rubric check (`spikes.md` Spike C): full BDBA TFG syllabus 2026-27 (including evaluation criteria references) is loaded in the pack; a separate standalone rubric file is not separately listed
 - Keys/credits to upload later (non-blocking — harness adapters & registry stay ready to flip on via Railway variables without code changes): `OPENROUTER_API_KEY` and `MISTRAL_API_KEY` credit refill. Owner: `Angelotxx271`
 - After the counts: the narrowing decision (`decision-record.md`), which shapes the check prompt. Owner: the team

@@ -1,6 +1,6 @@
 # Roadmap
 
-Version 0.3, 2026-11-30. Status: Phase 1 built & live on Railway; Round 2 coexist test passed at 6/10 on a local Docker build (retest on Railway after narrowing pending; team lock-in pending)
+Version 0.4, 2026-12-01. Status: Phase 1 built & live on Railway; Round 2 coexist test passed at 6/10 on a local Docker build (retest on Railway after narrowing pending); Test 2 advisor mock-up passed at locked 2/3 threshold on 2026-11-30 with conditions (remains out of Phase 1)
 
 ## Current behaviour
 - A Data and Business Analytics student gives their topic once and checks their Full Proposal (pasted or uploaded as `.docx`, `.pdf`, `.md`, `.txt`) against the loaded BDBA documents and gets cited flags whose quotes and sections are verified in code
@@ -35,5 +35,5 @@ Validation, "coexist": 10 final-year Data and Business Analytics students check 
 - Deliverables after the proposal: decided later [Team decision]
 - Grades or an overall verdict: the supervisor decides [Team decision: ERRC.md]
 - Drafting or rewriting the work: the student owns the text [Team decision: ERRC.md]
-- Supervisor view: waits for Test 2 with advisors [Team decision: decision-record.md]
+- Supervisor view: Test 2 with 3 advisors passed at the locked 2-of-3 threshold on 2026-11-30 with conditions (flags-only view, no chats/auto usage metrics, real error rates required first); remains out of Phase 1 [Team decision: decision-record.md, user-feedback.md Round 3]
 - Login and IE systems: excluded since prototype-v0, and nobody at IE has been asked yet [Team decision: prototype-v0.pdf page 6; decision-record.md]

@@ -91,7 +91,7 @@ Status: OBSERVED by the team on its own work, n = 2; evidence strength LOW as va
 
 ## Advisor comparison (protocol v2, accepted on 2026-11-24 before any run)
 
-Owner Angelotxx271; scorer and second checker as in decision-record.md. Target date Friday 27 November 2026 passed with human blind scoring still pending (judge first-pass counts recorded below). Reported separately from v1 runs. Proposed by AI, accepted by the student on 2026-11-24
+Owner Angelotxx271; scorer and second checker as in decision-record.md. Target date Friday 27 November 2026 passed with human blind scoring incomplete (one-scorer deviation below; judge first-pass counts recorded below). Reported separately from v1 runs. Proposed by AI, accepted by the student on 2026-11-24
 
 **Question:** on one real proposal with three rounds of written supervisor comments, how much of what the supervisor flagged does each route find, round by round? It reads falsifier 3 (the 40% miss rate) and the flags half of falsifier 4. The effort half (minutes) stays with Spike A
 
@@ -109,7 +109,7 @@ Owner Angelotxx271; scorer and second checker as in decision-record.md. Target d
 
 **Scoring:** a blind first-pass judge (Claude Sonnet 5.5, one call per review, no engine or route label) matches each review's flags to the key points whose passage is in that version: same passage and same problem; when in doubt, no match. Every other flag is classed correct, wrong or taste. The scorer and second checker then score blind sheets; disagreements count as not matched. The headline counts are theirs. If the judge and the people disagree on more than 1 point in 5, only the runs people scored are reported
 
-**Deviation from protocol v2 (2026-11-30):** the second checker (kristgiuff05) did not score, so adriFCM scored alone and returned the sheets to Angelotxx271 on 2026-12-01. With one person there are no scorer-checker disagreements to count as not matched, so the human counts rest on one person's judgement. `spike.py agree --one` accepts a single scorer but labels it "a trial, not the headline". Whether these counts become the headline anyway is a team decision `[Missing]`
+**Deviation from protocol v2 (2026-11-30 / 2026-12-01):** the second checker (kristgiuff05) did not score, so adriFCM scored alone and returned sheets to Angelotxx271 on 2026-12-01. Validation on 2026-12-01 verified `sheet-v1.csv` (45/45 lists marked done, 0 warnings) and `sheet-v3.csv` (43/43 lists marked done, 0 warnings) in private `scoring/adriFCM/`, but the exported `sheet-v2.csv` was a byte-identical duplicate of `sheet-v1.csv` (missing true V2 scores), and the raw spike runs + `map.json` live on the Windows spike PC rather than the hand-in machine, so `spike.py agree --one` has not been computed yet. With one person there are no scorer-checker disagreements to count as not matched, so `spike.py agree --one` explicitly labels single-scorer counts **"a trial, not the headline"**. **Team decision (`2026-12-01`, `Angelotxx271`):** keep single-scorer counts strictly as a **trial (not the headline)** and leave the AI judge first pass clearly marked provisional until V2 is recovered/re-scored and aggregated.
 
 **Decision rules:**
 - A point counts as caught in a cell when at least 2 of its 3 repeats catch it
@@ -169,7 +169,7 @@ Run on 2026-11-25 on harness commit `8b8c8cf` (`prototype/advisor-spike/`). Thes
 
 ### Spikes A and B (v1 manual stopwatch table — superseded by Protocol v2)
 
-*Protocol v1's manual stopwatch runs were superseded on 2026-11-24 by **Protocol v2** (173 automated runs across 5 engines × 3 routes × 4 proposal versions, reported in the **Results, protocol v2** table above and `prototype/advisor-spike/results/`). What remains open from Spike A is the **student-active effort (minutes)** half of Falsifier 4; the flags half and Falsifier 3 miss rate are covered by Protocol v2 (2026-11-27 target for human blind scoring passed; counts still pending).*
+*Protocol v1's manual stopwatch runs were superseded on 2026-11-24 by **Protocol v2** (173 automated runs across 5 engines × 3 routes × 4 proposal versions, reported in the **Results, protocol v2** table above and `prototype/advisor-spike/results/`). What remains open from Spike A is the **student-active effort (minutes)** half of Falsifier 4; the flags half and Falsifier 3 miss rate are covered by Protocol v2 (provisional AI judge first pass; human blind scoring incomplete due to the one-scorer deviation and duplicated `sheet-v2.csv` export noted above).*
 
 ## What goes where
 
