@@ -109,6 +109,8 @@ Owner Angelotxx271; scorer and second checker as in decision-record.md. Target d
 
 **Scoring:** a blind first-pass judge (Claude Sonnet 5.5, one call per review, no engine or route label) matches each review's flags to the key points whose passage is in that version: same passage and same problem; when in doubt, no match. Every other flag is classed correct, wrong or taste. The scorer and second checker then score blind sheets; disagreements count as not matched. The headline counts are theirs. If the judge and the people disagree on more than 1 point in 5, only the runs people scored are reported
 
+**Deviation from protocol v2 (2026-11-30):** the second checker (kristgiuff05) did not score, so adriFCM scored alone and returned the sheets to Angelotxx271 on 2026-12-01. With one person there are no scorer-checker disagreements to count as not matched, so the human counts rest on one person's judgement. `spike.py agree --one` accepts a single scorer but labels it "a trial, not the headline". Whether these counts become the headline anyway is a team decision `[Missing]`
+
 **Decision rules:**
 - A point counts as caught in a cell when at least 2 of its 3 repeats catch it
 - **Falsifier 3:** pooled over rounds 1 to 3 (18 points), the stand-in (C2) on Claude Opus 5.5 misses more than 40% → falsifier 3 holds: narrow the check (decision-record.md). The G-only rate is reported beside it and not read alone (4 points)
@@ -130,7 +132,7 @@ Owner Angelotxx271; scorer and second checker as in decision-record.md. Target d
 
 ### Results, protocol v2
 
-Run on 2026-11-25 on harness commit `8b8c8cf` (`prototype/advisor-spike/`). These are the blind judge's first-pass counts (Claude Sonnet 5.5); the scorer's and second checker's counts are the headline and are still to come. A point counts as caught when at least 2 of 3 repeats catch it. Correct extra and wrong are means per review over rounds 1 to 3; flags on the approved version are a mean per review. Tokens are both turns together. The Mistral API credits ran out during the C2 runs, so 7 runs failed with "API budget exhausted" and are not scored; the cells they leave short are marked and not read by the decision rules. Per-run detail: `prototype/advisor-spike/results/`
+Run on 2026-11-25 on harness commit `8b8c8cf` (`prototype/advisor-spike/`). These are the blind judge's first-pass counts (Claude Sonnet 5.5); the people's counts were meant to be the headline and are still to come (one scorer only: see the deviation above). A point counts as caught when at least 2 of 3 repeats catch it. Correct extra and wrong are means per review over rounds 1 to 3; flags on the approved version are a mean per review. Tokens are both turns together. The Mistral API credits ran out during the C2 runs, so 7 runs failed with "API budget exhausted" and are not scored; the cells they leave short are marked and not read by the decision rules. Per-run detail: `prototype/advisor-spike/results/`
 
 | Engine | Route | Caught round 1 / 2 / 3 | Pooled miss rate | Correct extra | Wrong | Flags on approved version | Tokens and cost per run | Label |
 |---|---|---|---|---|---|---|---|---|
